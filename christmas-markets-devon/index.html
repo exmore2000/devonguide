@@ -1006,56 +1006,24 @@ footer::before,footer .wrap::before{display:none!important;content:none!importan
 @media(max-width:760px){.sf-grid{grid-template-columns:1fr 1fr}.sf-about{grid-column:1/-1}}
 @media(max-width:420px){.sf-grid{grid-template-columns:1fr}}
 </style><style id="wintcss">#winter-picks{padding-block:18px 0}#winter-picks .wint-h{margin:0 0 12px}.wint-h{font-size:1.1rem}.wint{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:0 0 22px}.wint-card{background:linear-gradient(135deg,#16293a,#1b3a63);color:#fff;border-radius:14px;padding:16px 18px;border:2px solid var(--gorse,#3ab0e0)}.wint-card b{display:block;font-size:1.15rem;margin-bottom:6px}.wint-card p{margin:8px 0;color:rgba(255,255,255,.92);line-height:1.5}.wint-card .go{display:flex;flex-wrap:wrap;gap:6px 14px}.wint-card .go a{color:#fff;font-weight:700;text-decoration:underline}.wint-card .tg{font-style:normal;font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.18);margin-right:6px}</style><style id="codecss">.sbox-code{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.sbox-code b{font-size:1rem}.codecopy{font:800 .95rem var(--text,system-ui);padding:8px 14px;border-radius:999px;border:2px dashed currentColor;background:transparent;color:inherit;cursor:pointer;min-height:40px;letter-spacing:.04em}.codecopy.done{border-style:solid}</style><style id="adbancss">
-.topban{display:none;padding:10px 10px 4px;background:#0e1c2e;position:relative;z-index:5}html.pg-home .topban{display:block;animation:banin .7s cubic-bezier(.2,.8,.2,1) both}
-.adban{position:relative;max-width:1100px;margin:0 auto;border-radius:20px;overflow:hidden;padding:12px 14px 6px;background:linear-gradient(115deg,#0b3550 0%,#0e6477 55%,#1593ad 100%);box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.18)}
-.adban.t-red{background:linear-gradient(115deg,#5c0a1a 0%,#a3122e 55%,#d9344f 100%)}.adban.t-green{background:linear-gradient(115deg,#073b2a 0%,#0f6b46 55%,#1f9a62 100%)}.adban.t-gold{background:linear-gradient(115deg,#7a2e00 0%,#c2560a 55%,#f0902a 100%)}.adban-s{display:none}.adban-s.on{display:flex;position:relative;align-items:center;gap:12px;animation:banfade .6s ease both}@keyframes banfade{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
-.adban-snow{position:absolute;inset:0;pointer-events:none;opacity:.8;background-image:radial-gradient(circle,#fff 1.6px,transparent 2.2px),radial-gradient(circle,#fff 1.2px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.8) 2px,transparent 2.6px);background-size:70px 70px,43px 43px,97px 97px;background-position:0 0,20px 10px,40px 30px;animation:bansnow 9s linear infinite}
-
-.adban-i{flex:0 0 auto;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:30px;animation:banbob 2.8s ease-in-out infinite}
-.adban-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px;color:#fff;text-decoration:none;line-height:1.2}
-.adban-l{align-self:flex-start;font-size:.68rem;font-weight:800;letter-spacing:.02em;padding:2px 9px;border-radius:999px;background:#ffc83d;color:#3a2600}
-.adban-l::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#e0261c;margin-right:6px;vertical-align:1px;animation:banpl 1.5s ease-out infinite}
-.topban .adban-t b{font-size:1.08rem;font-weight:800;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.4)}
-.adban-d{display:none;font-size:.86rem;color:rgba(255,255,255,.92)}
-.adban-b{position:relative;overflow:hidden;flex:0 0 auto;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;background:linear-gradient(#ffd75e,#ffb400);color:#2a1a00;font-weight:800;font-size:.95rem;text-decoration:none;box-shadow:0 4px 0 #b57f00,0 8px 14px rgba(0,0,0,.3);animation:banpl 2s ease-out 1.5s infinite,banhop 3.2s ease-in-out 2s infinite}
-.adban-b::after{content:"";position:absolute;top:0;left:0;width:35%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:bansh 3.2s ease-in-out 1.2s infinite}
-.adban-ad{position:relative;display:block;text-align:right;font-size:.68rem;color:rgba(255,255,255,.75);text-decoration:underline;padding:4px 2px 2px}
-
-@media(min-width:760px){.adban{padding:16px 20px 8px}.adban-d{display:block}.topban .adban-t b{font-size:1.35rem}.adban-i{width:64px;height:64px;font-size:38px}.adban-b{font-size:1.05rem;min-height:52px;padding:0 26px}}
-@keyframes banin{from{transform:translateY(-30px);opacity:0}to{transform:none;opacity:1}}
-@keyframes bansh{0%,55%{transform:translateX(-130%) skewX(-20deg)}100%{transform:translateX(330%) skewX(-20deg)}}
-@keyframes banpl{0%{box-shadow:0 0 0 0 rgba(255,200,61,.8)}70%,100%{box-shadow:0 0 0 10px rgba(255,200,61,0)}}
-@keyframes bansnow{from{background-position:0 0,20px 10px,40px 30px}to{background-position:-20px 70px,0 53px,25px 127px}}
-@keyframes banbob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-3px) rotate(4deg)}}
-@keyframes banhop{0%,88%,100%{transform:none}92%{transform:translateY(-4px)}96%{transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.topban,.topban *,.topban *::after,.topban *::before{animation:none!important}}
-
-.adban.t-blue{background:radial-gradient(120% 140% at 80% 0%,#3b2a8c 0%,#14134a 55%,#070a24 100%);padding-top:22px}
-.adban.t-blue .adban-snow{display:none}
-.adban.t-blue::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:radial-gradient(circle at 50% 8px,#ff4d4d 0 4px,transparent 5px) 0 0/96px 16px,radial-gradient(circle at 50% 8px,#ffd84d 0 4px,transparent 5px) 24px 0/96px 16px,radial-gradient(circle at 50% 8px,#4dff88 0 4px,transparent 5px) 48px 0/96px 16px,radial-gradient(circle at 50% 8px,#4dc8ff 0 4px,transparent 5px) 72px 0/96px 16px;filter:drop-shadow(0 0 5px #fff);animation:banblink 1.1s steps(2,jump-none) infinite}
-.adban.t-blue .adban-i{border-radius:50%;background:radial-gradient(circle,rgba(255,216,77,.55),rgba(255,255,255,.08));box-shadow:0 0 22px 4px rgba(255,216,77,.55)}
-.adban.t-blue .adban-t b{text-shadow:0 0 12px rgba(255,216,77,.9),0 0 2px #000}
-@keyframes banblink{0%{opacity:1}50%{opacity:.45}100%{opacity:1}}
-.adban.t-red{background:linear-gradient(115deg,#7a0d22 0%,#c8102e 60%,#e63a52 100%);padding-bottom:16px}
-.adban.t-red::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;background:repeating-linear-gradient(-45deg,#fff 0 9px,#c8102e 9px 18px);background-size:26px 26px;animation:banstripe 1.4s linear infinite}
-@keyframes banstripe{to{background-position:26px 0}}
-.adban.t-red .adban-ad{padding-bottom:6px}
-.adban.t-green{background:linear-gradient(115deg,#052e22 0%,#0c5a3c 60%,#167a50 100%);padding-bottom:18px}
-.adban.t-green::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(#d9d9d9,#d9d9d9) 0 2px/100% 2px no-repeat,repeating-linear-gradient(90deg,#8a5a2b 0 8px,transparent 8px 22px) 0 5px/100% 5px no-repeat;animation:bantrack .9s linear infinite}
-@keyframes bantrack{to{background-position:-22px 2px,-22px 5px}}
-.adban.t-green .adban-i{border-radius:12px;background:rgba(255,255,255,.9);box-shadow:0 0 0 3px #ffc83d;animation:banchug .5s ease-in-out infinite}
-@keyframes banchug{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-.adban.t-gold{background:linear-gradient(115deg,#ffe033,#ffc400);padding-bottom:18px;box-shadow:0 0 0 3px #111,0 8px 24px rgba(0,0,0,.4),0 0 22px rgba(255,212,0,.6);animation:bangl 1.6s ease-in-out infinite}
-@keyframes bangl{0%,100%{box-shadow:0 0 0 3px #111,0 8px 24px rgba(0,0,0,.4),0 0 8px rgba(255,212,0,.4)}50%{box-shadow:0 0 0 3px #111,0 8px 24px rgba(0,0,0,.4),0 0 30px rgba(255,212,0,.95)}}
-.adban.t-gold .adban-snow{display:none}
-.adban.t-gold::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(-45deg,#111 0 10px,#ffd400 10px 20px);background-size:28px 28px;animation:banstripe 1s linear infinite}
-.adban.t-gold .adban-t,.adban.t-gold .adban-d,.adban.t-gold .adban-ad{color:#1a1200}
-.topban .adban.t-gold .adban-t b{color:#111!important;text-shadow:none!important;font-size:1.2rem}
-.adban.t-gold .adban-l{background:#111;color:#ffd400}
-.adban.t-gold .adban-i{background:#111;box-shadow:none;border-radius:50%}
-.adban.t-gold .adban-b{background:linear-gradient(#2a2a2a,#000);color:#ffd400;box-shadow:0 4px 0 #555,0 8px 14px rgba(0,0,0,.35)}
-.adban.t-gold .adban-b::after{background:linear-gradient(90deg,transparent,rgba(255,212,0,.5),transparent)}
-@media(prefers-reduced-motion:reduce){.adban,.adban::before,.adban::after{animation:none!important}}
+.topban{display:none;padding:10px 12px 2px;background:#f4f1ea;position:relative;z-index:5}
+html.pg-home .topban{display:block;animation:banin .6s cubic-bezier(.2,.8,.2,1) both}
+.adban{--ac:#1d3f8a;position:relative;max-width:1100px;margin:0 auto;padding:12px 14px 5px 16px;background:#fff;border:1px solid #e2ddd2;border-left:6px solid var(--ac);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 22px rgba(20,30,50,.08);overflow:hidden}
+.adban.t-red{--ac:#9b1c31}.adban.t-blue{--ac:#1d3f8a}.adban.t-green{--ac:#1f6b4a}.adban.t-gold{--ac:#1a1a1a}
+.adban-snow,.adban-i{display:none}
+.adban-s{display:none}
+.adban-s.on{display:flex;align-items:center;gap:14px;animation:banfade .5s ease both}
+.adban-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:#14213d;line-height:1.2}
+.adban-l{font-family:inherit;font-size:.72rem;font-weight:700;color:var(--ac);letter-spacing:.01em}
+.topban .adban-t b{font-family:'Fraunces',Georgia,serif;font-size:1.18rem;font-weight:700;color:#14213d!important;text-shadow:none!important;line-height:1.18}
+.adban-d{display:none;font-size:.9rem;color:#4a5568;line-height:1.35;margin-top:2px}
+.adban-b{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--ac);color:#fff;font-weight:700;font-size:.92rem;text-decoration:none;transition:filter .2s}
+.adban-b:hover{filter:brightness(1.18)}
+.adban-ad{display:block;text-align:right;font-size:.68rem;color:#7a8190;text-decoration:underline;padding:4px 0 2px}
+@media(min-width:760px){.adban{padding:16px 22px 7px 22px}.adban-d{display:block}.topban .adban-t b{font-size:1.45rem}.adban-b{min-height:48px;padding:0 26px;font-size:1rem}}
+@keyframes banin{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes banfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.topban,.topban *{animation:none!important}}
 </style><style id="xmaspopcss">.xpop{position:fixed;left:12px;bottom:12px;z-index:60;max-width:380px;width:calc(100% - 24px);background:linear-gradient(135deg,#16293a,#1b3a63);color:#fff;border:2px solid var(--gorse,#3ab0e0);border-radius:14px;padding:14px 48px 14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.3);line-height:1.4}.xpop[hidden]{display:none}.xpop b{display:block;font-size:1.05rem;margin-bottom:4px}.xpop a.xgo{display:inline-block;margin-top:8px;padding:9px 16px;border-radius:999px;background:#fff;color:#16293a;font-weight:800;text-decoration:none;min-height:40px;box-sizing:border-box}.xpop button{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:1.6rem;cursor:pointer;line-height:1}@media(prefers-reduced-motion:no-preference){.xpop{animation:xin .4s ease-out}@keyframes xin{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}}@media(min-width:700px){.xpop{left:auto;right:16px;bottom:16px}}</style><style id="wx-css">
 #weather{--tone:var(--atlantic);--tone-t:var(--atlantic-t);--wk:#fff;--wk-ink:#1b3a63}
 .wxtop{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:22px;margin-top:20px;align-items:stretch}
