@@ -5562,6 +5562,9 @@ window.__dvNews=d;window.__dvApply=function(k){var d=window.__dvNews||{};if(!d[k
 <dialog id="pview" aria-label="Photo"><button type="button" id="pview-x" aria-label="Close">&times;</button><button type="button" class="pnav" id="pview-prev" aria-label="Previous photo">&#8249;</button><button type="button" class="pnav" id="pview-next" aria-label="Next photo">&#8250;</button><img alt="" id="pview-img"><p id="pview-cap"></p><span id="pview-n" aria-live="polite"></span></dialog>
 
 <section id="weather"><div class="wrap">
+<div class="wxwarn" data-until="2026-12-02T09:00:00Z" role="alert"><b>Yellow weather warning for rain</b><span>Devon, Plymouth and Torbay, until 9am on Wednesday 2 December. Persistent, heavy rain could cause some flooding and travel disruption, mainly Tuesday and into Wednesday. Check your route before you travel.</span><a href="https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings" target="_blank" rel="noopener">See the Met Office warning</a></div>
+<style>.wxwarn{display:none;margin:0 0 16px;padding:14px 16px;border-radius:12px;background:#fff6cc;border:2px solid #e6b800;color:#3a2f00;line-height:1.45}.wxwarn.on{display:block}.wxwarn b{display:block;font-size:1.05rem;margin-bottom:3px}.wxwarn span{display:block}.wxwarn a{display:inline-block;margin-top:8px;font-weight:700;color:#3a2f00;text-decoration:underline}</style>
+<script>(function(){try{var e=document.querySelector('.wxwarn');if(e&&Date.now()<Date.parse(e.getAttribute('data-until')))e.className+=' on'}catch(_){}})()</script>
 <h2>Devon weather, 7 days</h2>
 <p class="sub">Choose an area on the map for the week ahead. The coast, the moor and the city can all be having different weather on the same day.</p>
 <div class="wxtop">
