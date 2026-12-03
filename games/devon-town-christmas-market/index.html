@@ -34,6 +34,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:b
 #rboard{position:fixed;right:14px;top:calc(max(env(safe-area-inset-top),0px) + 58px);z-index:6;display:none;min-width:158px;background:rgba(10,18,50,.78);border:1px solid rgba(255,207,107,.55);border-radius:12px;padding:7px 10px;font:700 12.5px/1.45 Nunito,system-ui;pointer-events:none}#rboard .tm{color:#ffe28a;font-weight:800;font-size:14px}#rboard .me{color:#7be39a}#rboard div{display:flex;justify-content:space-between;gap:10px}
 #gbtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom),0px) + 88px);z-index:7;display:none;min-width:230px;max-width:86vw;border:0;border-radius:18px;padding:16px 22px;font:800 22px Nunito,system-ui;color:#2a1600;background:linear-gradient(180deg,#ffe28a,#ffb92e);box-shadow:0 0 0 3px rgba(255,226,138,.35),0 6px 20px rgba(0,0,0,.5);touch-action:manipulation}#gbtn.hint{background:rgba(10,18,50,.8);color:#ffe28a;border:2px solid #ffcf6b;box-shadow:none;font-size:18px;pointer-events:none;padding:11px 18px}body.ig #lvl,body.ig #rboard{display:none!important}@media(max-width:600px){#gbtn{bottom:calc(max(env(safe-area-inset-bottom),0px) + 14px);font-size:18px;padding:11px 18px;min-width:200px}#gbtn.hint{font-size:15px;padding:8px 14px}}
 #goalbtn{position:fixed;right:14px;top:calc(max(env(safe-area-inset-top),0px) + 104px);z-index:7;display:none;background:var(--glass);border:1px solid rgba(255,207,107,.6);color:var(--gold);border-radius:999px;padding:8px 14px;font:800 14px Nunito,system-ui,sans-serif;cursor:pointer}
+#exitbtn{position:fixed;right:14px;top:calc(max(env(safe-area-inset-top),0px) + 148px);z-index:7;display:none;background:var(--glass);border:1px solid rgba(255,207,107,.6);color:var(--gold);border-radius:999px;padding:8px 14px;font:800 14px Nunito,system-ui,sans-serif;cursor:pointer}
 .qrow{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:9px 0;border-top:1px solid rgba(255,255,255,.12);font:700 15px/1.35 Nunito,system-ui}.qrow i{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:2px solid #ffcf6b;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;color:#2a1600}.qrow.done i{background:#7be39a;border-color:#7be39a}.qrow.done{opacity:.65}.qrow small{display:block;font-weight:600;opacity:.8}.bar{height:12px;border-radius:8px;background:rgba(255,255,255,.14);overflow:hidden;margin:6px 0}.bar b{display:block;height:100%;background:linear-gradient(90deg,#ffb92e,#ffe28a)}
 #uturn{position:fixed;left:50%;transform:translateX(-50%);top:max(10px,env(safe-area-inset-top));height:42px;box-sizing:border-box;z-index:7;display:none;background:var(--glass);border:1px solid rgba(255,207,107,.6);color:var(--gold);border-radius:999px;padding:0 16px;font:800 14px Nunito,system-ui,sans-serif;cursor:pointer}
 #stallbtn{position:fixed;right:14px;bottom:max(18px,env(safe-area-inset-bottom));z-index:7;display:none;background:var(--glass);border:1px solid rgba(255,207,107,.6);color:var(--gold);border-radius:999px;padding:11px 18px;font:800 15px Nunito,system-ui,sans-serif;cursor:pointer}
@@ -104,13 +105,13 @@ body.ig #toast{top:42%}
 <div id="pad"><span></span><button class="ab" data-k="fwd">&#9650;</button><span></span><button class="ab" data-k="tl">&#9664;</button><button class="ab" data-k="back">&#9660;</button><button class="ab" data-k="tr">&#9654;</button></div>
 <div id="lpad"><i>Step sideways</i><button class="ab" data-k="sl">&#8678;</button><button class="ab" data-k="sr">&#8680;</button></div>
 <button id="stallbtn">Stalls</button><button id="uturn">Turn round</button>
-<button id="goalbtn">Goals</button>
+<button id="goalbtn">Goals</button><button id="exitbtn">Exit</button>
 <div id="rboard"></div>
 <button id="gbtn"></button>
 <div id="chips"></div>
 <div id="toast"></div>
 <div id="errbar" style="position:fixed;left:0;right:0;top:0;z-index:99;background:#b3202a;color:#fff;font:700 13px system-ui;padding:8px 12px;display:none"></div>
-<div id="ver" style="position:fixed;left:8px;top:2px;z-index:3;font:600 10px system-ui;opacity:.45;pointer-events:none">v99</div>
+<div id="ver" style="position:fixed;left:8px;top:2px;z-index:3;font:600 10px system-ui;opacity:.45;pointer-events:none">v100</div>
 <div id="panel"><div class="card" id="card"></div></div>
 <script>
 (()=>{
@@ -1356,7 +1357,7 @@ function prop3d(d,id){if(!p3Init())return null;const kind=d[0],kd=P3.KIND[kind];
  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);const c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');g.drawImage(P3.cv,0,0);return c}
 
 /* ---------- UI helpers ---------- */
-function sbHide(){const ut=document.querySelector('#uturn');if(ut)ut.style.display='none';const b=document.querySelector('#stallbtn');if(b)b.style.display='none';const g=document.querySelector('#goalbtn');if(g)g.style.display='none'}
+function sbHide(){const ut=document.querySelector('#uturn');if(ut)ut.style.display='none';const b=document.querySelector('#stallbtn');if(b)b.style.display='none';const g=document.querySelector('#goalbtn');if(g)g.style.display='none';const xb=document.querySelector('#exitbtn');if(xb)xb.style.display='none'}
 const elCoins=$('#coins'),elLvl=$('#lvl'),act=$('#act'),leave=$('#leave'),panel=$('#panel'),card=$('#card'),toastEl=$('#toast'),hint=$('#hint');
 let shownCoins=save.coins,toastT=0;
 function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),2200)}
@@ -2272,7 +2273,7 @@ function endRace(){if(!race||race.over)return;race.over=true;
 /* ---------- title ---------- */
 function openTitle(){
  mode='title';
- showPanel('<h1>Devon Town Christmas Market</h1><p>Wander the stalls and take your time. Win Devon Dollars at seven games, collect a passport stamp from each, then spend your winnings on hot chocolate, fudge and nine keepsakes.</p><p class="small">Dollars are only for fun. No real money, ever.</p><button class="btn" id="start">'+(save.played?'Carry on':'Start')+'</button><button class="btn alt" id="racebtn">Race 3 rivals (6 min)</button><p class="small" style="margin:8px 0 0">Race: everyone starts with 30 dollars. Win dollars at the games, buy snacks to boost your prizes, then turn cash into keepsakes worth 1.5x. Most points wins bonus dollars.</p><p class="small" style="margin-top:14px">Phone: drag to walk, up and down move, left and right turn.<br>Computer: arrow keys or W A S D.<br>Turn sound on for the full effect.</p>');
+ showPanel('<h1>Devon Town Christmas Market</h1><p>Wander the stalls and take your time. Win Devon Dollars at seven games, collect a passport stamp from each, then spend your winnings on hot chocolate, fudge and nine keepsakes.</p><p class="small">Dollars are only for fun. No real money, ever.</p><button class="btn" id="start">'+(save.played?'Carry on':'Start')+'</button><button class="btn alt" id="racebtn">Race 3 rivals (6 min)</button><p class="small" style="margin:8px 0 0">Race: everyone starts with 30 dollars. Win dollars at the games, buy snacks to boost your prizes, then turn cash into keepsakes worth 1.5x. Most points wins bonus dollars.</p>'+(CANEXIT?'<p class="small" style="margin-top:10px"><a href="/games/" style="color:#ffcf6b">Back to Just Devon games</a></p>':'')+'<p class="small" style="margin-top:14px">Phone: drag to walk, up and down move, left and right turn.<br>Computer: arrow keys or W A S D.<br>Turn sound on for the full effect.</p>');
  $('#racebtn').onclick=()=>{audio();startRace()};
  $('#start').onclick=()=>{audio();startMusic();sfx.win();hidePanel();mode='walk';P.x=0;P.yaw=0;P.z=(save.pz>0&&save.pz<57)?save.pz:2;bail();const td=new Date().toDateString();if(save.day!==td){save.day=td;giveCoins(10);setTimeout(()=>toast('Daily visitor bonus: +10 dollars'),600)}hud()};
 }
@@ -2346,10 +2347,12 @@ const SHORT={'WHACK-A-MOLE':'Moles','BULLSEYE DARTS':'Bullseye','HOOK-A-DUCK':'D
 [...STALLS].filter(x=>!x.minor).sort((a,b)=>a.z-b.z||a.s-b.s).forEach(st=>{const b=document.createElement('button');b.textContent=SHORT[st.name]||st.name;if(st.game)b.className='g';b.onclick=()=>{audio();sfx.click();auto={st,x:st.s*.4,z:st.z-.5};hint.style.opacity=0};chips.appendChild(b)});
 const ctl={};
 document.querySelectorAll('.ab').forEach(b=>{const k=b.dataset.k;const on=e=>{e.preventDefault();ctl[k]=1;b.classList.add('on');auto=null;hint.style.opacity=0;audio()},off=()=>{ctl[k]=0;b.classList.remove('on')};b.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,off));b.addEventListener('contextmenu',e=>e.preventDefault())});
+const CANEXIT=(function(){try{return window.top===window.self}catch(e){return false}})();
+$('#exitbtn').onclick=()=>{audio();sfx.click();showPanel('<h2>Leave the market?</h2><p>Your Devon Dollars and keepsakes are saved on this device, so you can come back any time.</p><button class="btn" id="xstay">Keep playing</button><button class="btn alt" id="xgo">Exit to Just Devon</button>');$('#xstay').onclick=()=>{hidePanel();setChips()};$('#xgo').onclick=()=>{persist();location.href='/games/'}};
 $('#goalbtn').onclick=()=>{audio();sfx.click();openGoals()};
 let uturn=0;$('#uturn').onclick=()=>{audio();sfx.click();auto=null;uturn=Math.PI};const wrapYaw=y=>{while(y>Math.PI)y-=2*Math.PI;while(y<-Math.PI)y+=2*Math.PI;return y};
 let chipsOpen=false;const sb=$('#stallbtn');sb.onclick=()=>{chipsOpen=!chipsOpen;sb.textContent=chipsOpen?'Hide':'Stalls'};
-function setChips(){chips.classList.toggle('show',mode==='walk'&&chipsOpen);$('#pad').classList.toggle('show',mode==='walk');$('#lpad').classList.toggle('show',mode==='walk');sb.style.display=mode==='walk'?'block':'none';$('#uturn').style.display=mode==='walk'?'block':'none';$('#goalbtn').style.display=(mode==='walk'&&!race)?'block':'none'}
+function setChips(){chips.classList.toggle('show',mode==='walk'&&chipsOpen);$('#pad').classList.toggle('show',mode==='walk');$('#lpad').classList.toggle('show',mode==='walk');sb.style.display=mode==='walk'?'block':'none';$('#uturn').style.display=mode==='walk'?'block':'none';$('#goalbtn').style.display=(mode==='walk'&&!race)?'block':'none';$('#exitbtn').style.display=(mode==='walk'&&CANEXIT)?'block':'none'}
 /* ---------- walk update ---------- */
 function walkUpdate(dt){
  setChips();
