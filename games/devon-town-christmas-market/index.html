@@ -111,7 +111,7 @@ body.ig #toast{top:42%}
 <div id="chips"></div>
 <div id="toast"></div>
 <div id="errbar" style="position:fixed;left:0;right:0;top:0;z-index:99;background:#b3202a;color:#fff;font:700 13px system-ui;padding:8px 12px;display:none"></div>
-<div id="ver" style="position:fixed;left:8px;top:2px;z-index:3;font:600 10px system-ui;opacity:.45;pointer-events:none">v101</div>
+<div id="ver" style="position:fixed;left:8px;top:2px;z-index:3;font:600 10px system-ui;opacity:.45;pointer-events:none">v102</div>
 <div id="panel"><div class="card" id="card"></div></div>
 <script>
 (()=>{
@@ -1064,7 +1064,7 @@ void main(){
  float ndv=max(dot(n,V),0.);col*=mix(.5,1.,smoothstep(.0,.42,ndv));
  col=pow(clamp(col,0.,1.5),vec3(.95));
  gl_FragColor=vec4(col,1.);}`;
-function GLsoft(gl){try{if(localStorage.getItem('dtcm_nogl')==='1')return true}catch(e){}try{const e=gl.getExtension('WEBGL_debug_renderer_info');const r=e?String(gl.getParameter(e.UNMASKED_RENDERER_WEBGL)):'';if(/swiftshader|llvmpipe|software|basic render|softpipe/i.test(r))return true}catch(e){}return false}
+function GLsoft(gl){try{if(/Windows|CrOS|Linux x86/i.test(navigator.userAgent)&&!/Mobile/i.test(navigator.userAgent))return true}catch(e){}try{if(localStorage.getItem('dtcm_nogl')==='1')return true}catch(e){}try{const e=gl.getExtension('WEBGL_debug_renderer_info');const r=e?String(gl.getParameter(e.UNMASKED_RENDERER_WEBGL)):'';if(/swiftshader|llvmpipe|software|basic render|softpipe/i.test(r))return true}catch(e){}return false}
 function GLoff(){GLC.ok=false;try{P3.ok=false}catch(e){}try{localStorage.setItem('dtcm_nogl','1')}catch(e){}}
 function glcInit(){if(GLC.ok!==null)return GLC.ok;try{const cv=document.createElement('canvas');cv.width=GLC.MAXW;cv.height=GLC.MAXH;const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false,preserveDrawingBuffer:true});if(!gl)throw 0;
  if(GLsoft(gl))throw 3;
