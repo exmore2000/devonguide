@@ -111,7 +111,7 @@ body.ig #toast{top:42%}
 <div id="chips"></div>
 <div id="toast"></div>
 <div id="errbar" style="position:fixed;left:0;right:0;top:0;z-index:99;background:#b3202a;color:#fff;font:700 13px system-ui;padding:8px 12px;display:none"></div>
-<div id="ver" style="position:fixed;left:8px;top:2px;z-index:3;font:600 10px system-ui;opacity:.45;pointer-events:none">v102</div>
+<div id="ver" style="position:fixed;left:8px;top:2px;z-index:3;font:600 10px system-ui;opacity:.45;pointer-events:none">v103</div>
 <div id="panel"><div class="card" id="card"></div></div>
 <script>
 (()=>{
@@ -753,7 +753,7 @@ function hostPose(t,o){const p=Object.assign({},POSE0),br=Math.sin(t*1.9),a=o.ac
  else if(a==='swing'){}
  return p}
 /* draw a shop/game host in a room: uses pr() (room projection) */
-function drawPerson(key,coat,t,o){const cs=castFor(key);const sp=cs||SH_SPEC[key]||(SH_SPEC[key]=specFor(key,coat));if(!cs)sp.coat=coat;const pose=hostPose(t,o),cpos=[P.x,EYE+(P.bob||0),P.z];
+function drawPerson(key,coat,t,o){const cs=castFor(key);if(cs&&!glcInit()){const rp=pr(o.x||0,0,o.z||1.55);if(rp&&hostPack(cs,t,o,rp))return}const sp=cs||SH_SPEC[key]||(SH_SPEC[key]=specFor(key,coat));if(!cs)sp.coat=coat;const pose=hostPose(t,o),cpos=[P.x,EYE+(P.bob||0),P.z];
  drawChar(sp,pose,{root:[o.x||0,0,o.z||1.55],yaw:Math.PI},(x,y,z)=>pr(x,y,z),cpos)}
 const SH_SPEC={};
 /* ---------- smooth-shaded 3D characters (WebGL ray-marched, falls back to 2D) ---------- */
@@ -1064,7 +1064,7 @@ void main(){
  float ndv=max(dot(n,V),0.);col*=mix(.5,1.,smoothstep(.0,.42,ndv));
  col=pow(clamp(col,0.,1.5),vec3(.95));
  gl_FragColor=vec4(col,1.);}`;
-function GLsoft(gl){try{if(/Windows|CrOS|Linux x86/i.test(navigator.userAgent)&&!/Mobile/i.test(navigator.userAgent))return true}catch(e){}try{if(localStorage.getItem('dtcm_nogl')==='1')return true}catch(e){}try{const e=gl.getExtension('WEBGL_debug_renderer_info');const r=e?String(gl.getParameter(e.UNMASKED_RENDERER_WEBGL)):'';if(/swiftshader|llvmpipe|software|basic render|softpipe/i.test(r))return true}catch(e){}return false}
+function GLsoft(gl){try{if(/[?&]forcegl/.test(location.search))return false}catch(e){}try{if(/Windows|CrOS|Linux x86/i.test(navigator.userAgent)&&!/Mobile/i.test(navigator.userAgent))return true}catch(e){}try{if(localStorage.getItem('dtcm_nogl')==='1')return true}catch(e){}try{const e=gl.getExtension('WEBGL_debug_renderer_info');const r=e?String(gl.getParameter(e.UNMASKED_RENDERER_WEBGL)):'';if(/swiftshader|llvmpipe|software|basic render|softpipe/i.test(r))return true}catch(e){}return false}
 function GLoff(){GLC.ok=false;try{P3.ok=false}catch(e){}try{localStorage.setItem('dtcm_nogl','1')}catch(e){}}
 function glcInit(){if(GLC.ok!==null)return GLC.ok;try{const cv=document.createElement('canvas');cv.width=GLC.MAXW;cv.height=GLC.MAXH;const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false,preserveDrawingBuffer:true});if(!gl)throw 0;
  if(GLsoft(gl))throw 3;
@@ -1137,32 +1137,50 @@ const CAST=[
 const CAST_KEY={food:'Poppy',treats:'Barnaby',wear:'Dolly',reindeer:'Rusty',globes:'Marmalade',duck:'Mo',darts:'Biscuit',cans:'Barnaby',strength:'Hamish',dip:'Santa',mole:'Snowman',bullseye:'Finn',honey:'Hattie',candles:'Hoot',cheese:'Bertie',cider:'Olly',ginger:'Poppy',soldiers:'Clover',wreaths:'Marmalade',hog:'Hamish',ale:'Rusty',burger:'Barnaby',spirits:'Barnaby',pasty:'Gus',scrumpy:'Rusty',crepe:'Poppy',wine:'Nell',sausage:'Hamish',rum:'Santa',cards:'Robbie'};
 const CAST_ORDER=['Poppy','Marmalade','Hamish','Rusty','Barnaby','Mo','Biscuit','Nell','Finn','Santa','Snowman','Hattie','Clover','Olly','Hoot','Bertie','Gus','Robbie','Dolly'];
 const CAST_SPECS={};
-function castSpec(name){if(CAST_SPECS[name])return CAST_SPECS[name];const it=CAST.find(c=>c.n.indexOf(name)===0);if(!it)return null;const sp=Object.assign({},base,it.o);sp._pose=it.pose||'hip';return CAST_SPECS[name]=sp}
+function castSpec(name){if(CAST_SPECS[name])return CAST_SPECS[name];const it=CAST.find(c=>c.n.indexOf(name)===0);if(!it)return null;const sp=Object.assign({},base,it.o);sp._pose=it.pose||'hip';sp._name=name;return CAST_SPECS[name]=sp}
 function castFor(key){const nm=CAST_KEY[key];return nm?castSpec(nm):null}
 /* sprites for the street: rendered once, then drawn as images */
 const CAST_SPR={},CAST_Q=[];
 function castPeek(name,view,frame,ppm){const s=CAST_SPR[name+'|'+view+'|'+frame+'|'+ppm];return s&&s.ready?s:null}
 const CAST_BIG=[];
 function castSprite(name,view,frame,ppm){const k=name+'|'+view+'|'+frame+'|'+ppm;let s=CAST_SPR[k];if(s)return s.ready?s:null;s=CAST_SPR[k]={ready:0};CAST_Q.push([k,name,view,frame,ppm]);return null}
-let castNext=0;castPump.slow=0;
-function castPump(){let n=0;const t0=performance.now();if(t0<castNext)return;while(CAST_Q.length&&n<1){const [k,name,view,frame,ppm]=CAST_Q.shift(),sp=castSpec(name);if(!sp||!glcInit()){CAST_SPR[k].ready=0;continue}
+function castRender(sp,view,frame,ppm){
  const pp=POSES[sp._pose]||POSES.hip,pose=hostPose(.7,{});Object.assign(pose,pp,{turn:0,squash:0,bob:0,sway:0});
  let yaw=Math.PI;if(view==='back')yaw=0;else if(view==='front')yaw=Math.PI;else if(view==='l')yaw=Math.PI-.9;else if(view==='r')yaw=Math.PI+.9;
  if(view==='front'||view==='back'){const ph=frame*Math.PI/2;pose.lH=.5*Math.sin(ph);pose.mH=-.5*Math.sin(ph);pose.lK=.15+Math.max(0,Math.sin(ph))*.5;pose.mK=.15+Math.max(0,-Math.sin(ph))*.5;pose.aP=.2+.5*Math.sin(ph);pose.bP=.2-.5*Math.sin(ph);pose.aE=.3;pose.bE=.3;pose.aR=.25;pose.bR=.25;pose.yaw=0}
- const r=glcRender(sp,pose,yaw,ppm),cv=document.createElement('canvas');cv.width=r.w;cv.height=r.h;cv.getContext('2d').drawImage(GLC.cv,0,GLC.cv.height-r.h,r.w,r.h,0,0,r.w,r.h);
+ const r=glcRender(sp,pose,yaw,ppm),cv=document.createElement('canvas');cv.width=r.w;cv.height=r.h;cv.getContext('2d').drawImage(GLC.cv,0,GLC.cv.height-r.h,r.w,r.h,0,0,r.w,r.h);return cv}
+function hostRender(sp,pose,ppm){const r=glcRender(sp,pose,Math.PI+(pose.turn||0),ppm),cv=document.createElement('canvas');cv.width=r.w;cv.height=r.h;cv.getContext('2d').drawImage(GLC.cv,0,GLC.cv.height-r.h,r.w,r.h,0,0,r.w,r.h);return cv}
+ let castNext=0;castPump.slow=0;
+function castPump(){let n=0;const t0=performance.now();if(t0<castNext)return;while(CAST_Q.length&&n<1){const [k,name,view,frame,ppm]=CAST_Q.shift(),sp=castSpec(name);if(!sp||!glcInit()){CAST_SPR[k].ready=0;continue}
+ const cv=castRender(sp,view,frame,ppm);
  Object.assign(CAST_SPR[k],{cv,bx:sp.bx||1,ready:1});if(ppm>=200){CAST_BIG.push(k);while(CAST_BIG.length>36)delete CAST_SPR[CAST_BIG.shift()]}n++}
  if(n){const d=performance.now()-t0;if(d>1200)GLoff();castNext=performance.now()+Math.max(0,d*3-8)}}
 /* draw a street character; returns true if drawn */
-function castNPC(n){if(!glcInit())return false;
+const PKI={};
+function pkImg(f){let o=PKI[f];if(o)return o.ok?o.im:null;o=PKI[f]={ok:0,err:0,im:new Image()};o.im.onload=()=>{o.ok=1};o.im.onerror=()=>{o.err=1};o.im.src='sprites/'+f;return null}
+function pkErr(f){return PKI[f]&&PKI[f].err}
+function hostPack(cs,t,o,rp){const nm=cs._name,bx=cs.bx||1,k=rp.k;
+ const nf=(set,i)=>nm+'_'+set+i+'.webp';
+ for(let i=0;i<6;i++){pkImg('h_'+nf('i',i));pkImg('h_'+nf('t',i))}for(let i=0;i<3;i++){pkImg('h_'+nf('g',i));pkImg('h_'+nf('c',i))}
+ const a=o.act;let set='i',idx=0,fr=0;
+ if(a==='greet'){set='g';idx=Math.floor(t*7)%3}else if(a==='cheer'){set='c';idx=Math.floor(t*8)%3}else if(o.talking){set='t';idx=Math.floor(t*9)%6}else{const u=(t/1.1)%6;idx=Math.floor(u);fr=u-idx}
+ const lim=set==='i'?6:set==='t'?6:3,dw=2.4*k*bx,dh=3.0*k*bx,dx=rp.x-1.2*k*bx,dy=rp.y-2.7*k*bx;
+ let im=pkImg('h_'+nf(set,idx));if(!im){im=pkImg('h_'+nf('i',0));if(!im)return false}
+ ctx.drawImage(im,dx,dy,dw,dh);
+ if(set==='i'&&fr>.02){const im2=pkImg('h_'+nf('i',(idx+1)%6));if(im2){ctx.globalAlpha=fr;ctx.drawImage(im2,dx,dy,dw,dh);ctx.globalAlpha=1}}
+ return true}
+function castNPC(n){const PK=!glcInit();
  const keeper=!!n.keeper;if(n._cn==null)n._cn=keeper?(CAST_KEY[n.ctype]||'Poppy'):CAST_ORDER[(castNPC.c=(castNPC.c||0)+1)%CAST_ORDER.length];
  const cf=cam(n.x,0,n.z);if(cf[2]<1.1)return true;const c1=cam(n.x,1,n.z),f=prj(cf),t1=prj(c1),k=f[1]-t1[1];
  if(f[0]<-k*2||f[0]>W+k*2)return true;
  let view,frame=0;
  if(keeper)view=n.x>0?'l':'r';else{const back=n.dir*Math.cos(P.yaw)>.25;view=back?'back':'front';frame=Math.floor((((n.gait||0)/(Math.PI*2))%1+1)%1*4)}
- const ppm=k>420?300:k>230?200:(k>140||keeper)?140:90;let s=castSprite(n._cn,view,frame,ppm);castPump();if(!s){for(const q of [300,200,140,90]){s=castPeek(n._cn,view,frame,q);if(s)break}}if(!s)return false;
+ const ppm=k>420?300:k>230?200:(k>140||keeper)?140:90;let s;if(PK){const sp0=castSpec(n._cn);if(!sp0)return false;const fn='c_'+n._cn+'_'+view+'_'+(view==='l'||view==='r'?0:frame)+'.webp',im=pkImg(fn);if(pkErr(fn))return false;if(!im)return true;s={cv:im,bx:sp0.bx||1}}else{s=castSprite(n._cn,view,frame,ppm);castPump()}if(!s&&!PK){for(const q of [300,200,140,90]){s=castPeek(n._cn,view,frame,q);if(s)break}}if(!s)return false;
  const bob=keeper?0:Math.abs(Math.cos(n.gait||0))*k*.03;
  ctx.save();ctx.globalAlpha=(cf[2]<1.7?(cf[2]-1.1)/.6:1)*(1-curFog*.5);const bx=s.bx;
  ctx.drawImage(s.cv,f[0]-1.2*k*bx,f[1]-2.7*k*bx-bob,2.4*k*bx,3.0*k*bx);ctx.restore();return true}
+
+if(/[?&]forcegl/.test(location.search))window.__gen={castRender,hostRender,hostPose,castSpec,CAST_ORDER,glcInit,POSES};
 /* prop3d.js: lit 3D market props (SDF), rendered once to a sprite and cached */
 const P3={gl:null,pg:null,ok:null,KIND:{mug:1,cup:1,pie:2,block:3,cone:4,apple:5,hat:6,scarf:7,nose:8,antlers:9,bells:10,bauble:11,globe:12,bun:13,jar:14,candle:15,glass:16,jug:17,bottle:18,wreath:19,holly:20,chips:21,pretzel:22,cheese:23,card:24,tree:25,lantern:26,ginger:27,star:27,top:28,soldier:29,pasty:30,crepe:31,box:32,shot:16}};
 const P3FS=`precision highp float;
@@ -2331,7 +2349,7 @@ cv.addEventListener('pointermove',e=>{const p=ptrXY(e);ptr=p;
  if(mv&&mv.id===e.pointerId){mv.moved=Math.max(mv.moved,Math.hypot(p.x-mv.ox,p.y-mv.oy));mv.dx=clamp((p.x-mv.ox)/55,-1,1);mv.dy=clamp((p.y-mv.oy)/55,-1,1);mv.px=p.x;mv.py=p.y}});
 const endStick=e=>{let r=null;if(lk&&lk.id===e.pointerId){r=lk;lk=null}else if(mv&&mv.id===e.pointerId){r=mv;mv=null}
  if(r){const tap=e.type==='pointerup'&&r.moved<10&&performance.now()-r.t0<500&&mode==='walk';if(tap){const p=ptrXY(e);tapStall(p.x,p.y)}}};
-function tapStall(px,py){let best=null,bd=1e9;{let hb=null,hd=1e9;window.__tdbg=[px,py];for(const st of STALLS){const b=bladeBox(st);if(!b)continue;if(st.minor&&Math.abs(st.z-P.z)>11)continue;const pad=14;if(px>=b[0]-pad&&px<=b[2]+pad&&py>=b[1]-pad&&py<=b[3]+pad&&(b[4]+(st.minor?4:0))<hd){hd=b[4]+(st.minor?4:0);hb=st}}if(hb){auto={st:hb,x:hb.s*.4,z:hb.z-.5};hint.style.opacity=0;sfx.click();return}}for(const st of STALLS){const fx=st.s*2.1,z0=st.z-1.4,z1=st.z+1.4;let xs=[],ys=[];for(const [y,z] of [[0,z0],[3.65,z0],[3.65,z1],[0,z1]]){const c=cam(fx,y,z);if(c[2]>NEAR){const q=prj(c);xs.push(q[0]);ys.push(q[1])}}if(xs.length<2)continue;const pad=34;if(px>=Math.min(...xs)-pad&&px<=Math.max(...xs)+pad&&py>=Math.min(...ys)-pad&&py<=Math.max(...ys)+pad){const d=dist(fx,st.z);if(d<bd){bd=d;best=st}}}if(best){focus={st:best,until:TIME+10};hint.style.opacity=0;sfx.click();return}}
+function tapStall(px,py){let best=null,bd=1e9;{let hb=null,hd=1e9;window.__tdbg=[px,py];for(const st of STALLS){const b=bladeBox(st);if(!b)continue;if(st.minor&&Math.abs(st.z-P.z)>11)continue;const pad=14;if(px>=b[0]-pad&&px<=b[2]+pad&&py>=b[1]-pad&&py<=b[3]+pad&&(b[4]+(st.minor?4:0))<hd){hd=b[4]+(st.minor?4:0);hb=st}}if(hb){auto={st:hb,x:hb.s*.4,z:hb.z-.5};hint.style.opacity=0;sfx.click();return}}for(const st of STALLS){const fx=st.s*2.1,z0=st.z-1.4,z1=st.z+1.4;let xs=[],ys=[];for(const [y,z] of [[0,z0],[3.65,z0],[3.65,z1],[0,z1]]){const c=cam(fx,y,z);if(c[2]>NEAR){const q=prj(c);xs.push(q[0]);ys.push(q[1])}}if(xs.length<2)continue;const pad=34;if(px>=Math.min(...xs)-pad&&px<=Math.max(...xs)+pad&&py>=Math.min(...ys)-pad&&py<=Math.max(...ys)+pad){const d=dist(fx,st.z);if(d<bd){bd=d;best=st}}}if(best){auto={st:best,x:best.s*.4,z:best.z-.5};hint.style.opacity=0;sfx.click();return}}
 cv.addEventListener('pointerup',e=>{if(mode==='shop'){shopUp(ptrXY(e));return}endStick(e)});cv.addEventListener('pointercancel',e=>{if(mode==='shop'){SH.drag=null;return}endStick(e)});cv.addEventListener('pointermove',e=>{if(mode==='shop')shopMove(ptrXY(e))});
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key===' '||e.key==='Enter'){if(mode==='walk'&&near){e.preventDefault();goNear()}else if(mode==='game'&&cd<=0){e.preventDefault();if(curGame==='cans')cansTap();else if(curGame==='duck')duckDown(ptr.x);else if(curGame==='strength')strTap();else if(curGame==='bullseye')bullTap()}}if(e.key==='Escape'&&mode==='game')endGame()});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
