@@ -111,7 +111,7 @@ body.ig #toast{top:42%}
 <div id="chips"></div>
 <div id="toast"></div>
 <div id="errbar" style="position:fixed;left:0;right:0;top:0;z-index:99;background:#b3202a;color:#fff;font:700 13px system-ui;padding:8px 12px;display:none"></div>
-<div id="ver" style="position:fixed;left:8px;top:2px;z-index:3;font:600 10px system-ui;opacity:.45;pointer-events:none">v104</div>
+<div id="ver" style="position:fixed;left:8px;top:2px;z-index:3;font:600 10px system-ui;opacity:.45;pointer-events:none">v105</div>
 <div id="panel"><div class="card" id="card"></div></div>
 <script>
 (()=>{
@@ -1180,7 +1180,7 @@ function castNPC(n){const PK=!glcInit();
  ctx.save();ctx.globalAlpha=(cf[2]<1.7?(cf[2]-1.1)/.6:1)*(1-curFog*.5);const bx=s.bx;
  ctx.drawImage(s.cv,f[0]-1.2*k*bx,f[1]-2.7*k*bx-bob,2.4*k*bx,3.0*k*bx);ctx.restore();return true}
 
-if(/[?&]forcegl/.test(location.search))window.__gen={castRender,hostRender,hostPose,castSpec,CAST_ORDER,glcInit,POSES};
+if(/[?&]forcegl/.test(location.search))window.__gen={GLC,castRender,hostRender,hostPose,castSpec,CAST_ORDER,glcInit,POSES};
 /* prop3d.js: lit 3D market props (SDF), rendered once to a sprite and cached */
 const P3={gl:null,pg:null,ok:null,KIND:{mug:1,cup:1,pie:2,block:3,cone:4,apple:5,hat:6,scarf:7,nose:8,antlers:9,bells:10,bauble:11,globe:12,bun:13,jar:14,candle:15,glass:16,jug:17,bottle:18,wreath:19,holly:20,chips:21,pretzel:22,cheese:23,card:24,tree:25,lantern:26,ginger:27,star:27,top:28,soldier:29,pasty:30,crepe:31,box:32,shot:16}};
 const P3FS=`precision highp float;
