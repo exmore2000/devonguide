@@ -111,9 +111,15 @@ body.ig #toast{top:42%}
 <div id="chips"></div>
 <div id="toast"></div>
 <div id="errbar" style="position:fixed;left:0;right:0;top:0;z-index:99;background:#b3202a;color:#fff;font:700 13px system-ui;padding:8px 12px;display:none"></div>
-<div id="ver" style="position:fixed;left:8px;top:2px;z-index:3;font:600 10px system-ui;opacity:.45;pointer-events:none">v106</div>
+<div id="ver" style="position:fixed;left:8px;top:2px;z-index:3;font:600 10px system-ui;opacity:.45;pointer-events:none">v107</div>
 <div id="panel"><div class="card" id="card"></div></div>
 <script>
+/* canvas safety: negative radii throw IndexSizeError in browsers; clamp them to 0 so one bad frame never stops the game */
+(function(){const P=CanvasRenderingContext2D.prototype,M=v=>v<0?0:v;
+const e=P.ellipse;P.ellipse=function(x,y,rx,ry,r,a,b,c){return e.call(this,x,y,M(rx),M(ry),r,a,b,c)};
+const ar=P.arc;P.arc=function(x,y,r,a,b,c){return ar.call(this,x,y,M(r),a,b,c)};
+const g=P.createRadialGradient;P.createRadialGradient=function(a,b,c,d,e2,f){return g.call(this,a,b,M(c),d,e2,M(f))};
+})();
 (()=>{
 const $=s=>document.querySelector(s);
 const cv=$('#c'),ctx=cv.getContext('2d');
@@ -1922,7 +1928,7 @@ function prodSprite(id){let c=SPRC[id];if(c)return c;{const q=prop3d(PROD[id]||[
  const sl=document.createElement('canvas');sl.width=sl.height=N;const sg=sl.getContext('2d');sg.drawImage(a,0,0);sg.globalCompositeOperation='source-in';sg.fillStyle='rgba(30,14,6,.85)';sg.fillRect(0,0,N,N);
  for(let k=0;k<12;k++){const an=k/12*Math.PI*2;g.drawImage(sl,Math.cos(an)*3.5,Math.sin(an)*3.5)}
  g.drawImage(a,0,0);SPRC[id]=c;return c}
-function drawProd(id,x,y,s,t){const c=prodSprite(id),k=s/96,N=290;ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(x,y+.92*s,.9*s,.16*s,0,0,7);ctx.fill();{const m=c._3d?1.22:1;ctx.drawImage(c,x-N/2*k*m,y-(N/2+10)*k*m,N*k*m,N*k*m)}
+function drawProd(id,x,y,s,t){if(!(s>.5)||!isFinite(x+y+s))return;const c=prodSprite(id),k=s/96,N=290;ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(x,y+.92*s,.9*s,.16*s,0,0,7);ctx.fill();{const m=c._3d?1.22:1;ctx.drawImage(c,x-N/2*k*m,y-(N/2+10)*k*m,N*k*m,N*k*m)}
  const kd=(PROD[id]||[])[0];if(kd==='candle'||kd==='lantern'||kd==='bauble'||kd==='nose')glow2d(x,y,s*1.25,'#ffb347',.16+.08*Math.sin((t||0)*4))}
 const SHOPLOOK={food:['#8a3a1a','#c8323c','Hot and fresh! Try a sample?'],treats:['#7a4a1a','#8a5a2a','Warm and sweet. Try one!'],wear:['#2a4a7a','#2f6a9a','Try it on, it will suit you!'],reindeer:['#6a3a1a','#c8323c','Ho ho ho! Have a look!'],globes:['#2a2a6a','#4a3a8a','Give it a shake, go on!'],
 ginger:['#8a4a1a','#a8532a','Baked this morning!'],wreaths:['#2a5a2a','#2f6a3a','Fresh holly, smell that!'],candles:['#6a3a10','#8a4a1a','Lovely and warm in here!'],cider:['#8a5a1a','#a8421f','Warm Devon apples. Try a sip?'],soldiers:['#4a2a1a','#1f3a8a','Carved by hand!'],cheese:['#8a6a1a','#6a8a2a','Taste the cheddar first!'],honey:['#8a6a10','#c8a020','Straight from the hive!'],cards:['#5a2a5a','#7a3a8a','All made by local artists!'],hog:['#7a3a1a','#a8532a','Crackling fresh off the spit!'],sausage:['#7a3a1a','#c8321c','Wunderbar! Try a bite!'],burger:['#6a2a1a','#3a7a3a','Grilled to order!'],pasty:['#7a5a1a','#8a6a2a','Proper Devon, thank you!'],crepe:['#8a4a5a','#c8606a','Sweet and hot! Taste?'],ale:['#5a3a10','#8a5a1a','Pull up a pretend pint!'],rum:['#5a1a1a','#7a2a1a','Warm yourself up!'],spirits:['#2a2a4a','#4a3a6a','Local spirits, a tiny taste?'],scrumpy:['#5a5a10','#8a8a2a','Pressed from Devon apples!'],wine:['#5a1a2a','#7a1a3a','Warm and spiced!']};
@@ -2529,9 +2535,3 @@ requestAnimationFrame(frame);
 </script>
 <script>(function(){try{var H=location.hostname;if(/^(localhost|127\.|\[::1\])/.test(H)||location.protocol==='file:')return;try{var u=location.search||'';if(/[?&]notme(=|&|$)/.test(u)){var off=/notme=off/.test(u);if(off)localStorage.removeItem('jd_skip');else localStorage.setItem('jd_skip','1');var t=document.createElement('div');t.textContent=off?'Your visits are being counted again on this device.':'Done. Your visits are no longer counted on this device.';t.style.cssText='position:fixed;left:12px;right:12px;bottom:18px;z-index:99999;background:#06223a;color:#fff;padding:14px 16px;border-radius:12px;font:600 16px/1.3 system-ui,sans-serif;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.35)';document.body?document.body.appendChild(t):addEventListener('DOMContentLoaded',function(){document.body.appendChild(t)});setTimeout(function(){t.remove()},6000)}if(localStorage.getItem('jd_skip')==='1')return}catch(e){}function hit(){try{var q='p='+encodeURIComponent(location.pathname||'/')+'&t='+encodeURIComponent(document.title||'')+'&r='+encodeURIComponent(((/[?&](?:ref|utm_source)=([^&]+)/.exec(location.search)||[])[1])||document.referrer||'')+'&s='+[screen.width,screen.height,window.devicePixelRatio||1].join(',')+'&rnd='+Math.random().toString(36).slice(2);new Image().src='https://exmoregold2000.goatcounter.com/count?'+q}catch(e){}}if(document.readyState==='complete')hit();else addEventListener('load',hit)}catch(e){}})();</script></body>
 </html>
-
-/* iOS-safe tap layer: fire buttons on pointerup, ignore the follow-up click */
-{let dn=null;const NOW=()=>performance.now();
- document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('button');dn=b&&!b.classList.contains('ab')?b:null},true);
- document.addEventListener('pointerup',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||b!==dn||b.classList.contains('ab'))return;dn=null;if(typeof b.onclick==='function'){b._t=NOW();try{b.onclick(e)}catch(err){errbar&&(errbar.textContent='err '+err.message,errbar.style.display='block')}}},true);
- document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&b._t&&NOW()-b._t<600){e.stopImmediatePropagation();e.preventDefault()}},true)}
