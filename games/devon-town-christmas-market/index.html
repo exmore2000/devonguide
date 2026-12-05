@@ -111,7 +111,7 @@ body.ig #toast{top:42%}
 <div id="chips"></div>
 <div id="toast"></div>
 <div id="errbar" style="position:fixed;left:0;right:0;top:0;z-index:99;background:#b3202a;color:#fff;font:700 13px system-ui;padding:8px 12px;display:none"></div>
-<div id="ver" style="position:fixed;left:8px;top:2px;z-index:3;font:600 10px system-ui;opacity:.45;pointer-events:none">v105</div>
+<div id="ver" style="position:fixed;left:8px;top:2px;z-index:3;font:600 10px system-ui;opacity:.45;pointer-events:none">v106</div>
 <div id="panel"><div class="card" id="card"></div></div>
 <script>
 (()=>{
@@ -2084,13 +2084,21 @@ function shopSay(t,speakIt){t=petFix(t);SH.idleT=0;SH.say=t;SH.sayT=Math.max(3.2
 let ssOK=null,ssWarned=0,ssNote=0;
 function unlockSpeech(){try{if(!window.speechSynthesis||ssOK)return;const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);speechSynthesis.getVoices();ssOK=1}catch(e){}}
 ['pointerup','touchend','click'].forEach(ev=>document.addEventListener(ev,unlockSpeech,{capture:true,passive:true}));
-function ssSpeak(text){try{if(!window.speechSynthesis)return false;speechSynthesis.cancel();try{speechSynthesis.resume()}catch(e){}const u=new SpeechSynthesisUtterance(spokenText(text));u.lang='en-GB';u.rate=Math.max(.92,Math.min(1.04,SH.p.rate));const vs0=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)),apple=vs0.some(v=>/siri|daniel|samantha|karen|serena|oliver/i.test(v.name));u.pitch=Math.max(.6,Math.min(1.5,1+(SH.p.pitch-1)*(apple?.12:.6)));if(!apple)u.rate=Math.max(.82,Math.min(1.12,SH.p.rate));u.volume=1;const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const sc=v=>(/premium|enhanced|neural|natural/i.test(v.name)?6:0)+(/siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?3:0)+(/daniel|serena|kate|stephanie|martha|oliver|arthur|samantha|karen/i.test(v.name)?2:0)-(/compact|eloquence|novelty|whisper|bad |good news|bells|boing|bubbles|cellos|jester|organ|trinoids|zarvox|albert|fred|junior|ralph|kathy|superstar/i.test(v.name)?9:0);const ranked=vs.slice().sort((a,b)=>sc(b)-sc(a));const top=ranked.length?sc(ranked[0]):0;const pool=ranked.filter(v=>sc(v)>=top-(apple?1:4));if(pool.length)u.voice=pool[hashStr(SH.key||SH.hk||'x')%pool.length];if(!ssNote){ssNote=1;toast('Voice: this device ('+(u.voice?u.voice.name:'default')+')')}u.onstart=()=>{SH.talking=1};u.onend=u.onerror=()=>{SH.talking=0;SH.sp=0};speechSynthesis.speak(u);return true}catch(e){return false}}
+let ssTok=0;
+function ssSpeak(text){try{if(!window.speechSynthesis)return false;speechSynthesis.cancel();try{speechSynthesis.resume()}catch(e){}const tok=++ssTok,full=spokenText(text);
+ const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)),apple=vs.some(v=>/siri|daniel|samantha|karen|serena|oliver/i.test(v.name));
+ let rate=Math.max(.92,Math.min(1.04,SH.p.rate)),pitch=Math.max(.6,Math.min(1.5,1+(SH.p.pitch-1)*(apple?.12:.6)));if(!apple)rate=Math.max(.82,Math.min(1.1,SH.p.rate))*.97;
+ const sc=v=>(/premium|enhanced|neural|natural/i.test(v.name)?6:0)+(/siri/i.test(v.name)?4:0)+(/en[-_]GB/i.test(v.lang)?3:0)+(/daniel|serena|kate|stephanie|martha|oliver|arthur|samantha|karen/i.test(v.name)?2:0)-(/compact|eloquence|novelty|whisper|bad |good news|bells|boing|bubbles|cellos|jester|organ|trinoids|zarvox|albert|fred|junior|ralph|kathy|superstar/i.test(v.name)?9:0);
+ const ranked=vs.slice().sort((a,b)=>sc(b)-sc(a));const top=ranked.length?sc(ranked[0]):0;const pool=ranked.filter(v=>sc(v)>=top-(apple?1:4));let voice=null;if(pool.length)voice=pool[hashStr(SH.key||SH.hk||'x')%pool.length];
+ if(!ssNote){ssNote=1;toast('Voice: this device ('+(voice?voice.name:'default')+')')}
+ let ch=[full];if(!apple){const parts=(full.match(/[^.!?;:,\u2014]+(?:[.!?;:,\u2014]+|$)\s*/g)||[full]).map(x=>x.trim()).filter(Boolean);ch=[];for(const p of parts){if(ch.length&&ch[ch.length-1].length<14&&!/[.!?]$/.test(ch[ch.length-1]))ch[ch.length-1]+=' '+p;else ch.push(p)}if(!ch.length)ch=[full]}
+ let n=0;const next=()=>{if(tok!==ssTok)return;if(n>=ch.length){SH.talking=0;SH.sp=0;return}const p=ch[n++],u=new SpeechSynthesisUtterance(p);u.lang='en-GB';if(voice)u.voice=voice;u.rate=rate;u.pitch=pitch*(/\?$/.test(p)?1.07:1);u.volume=1;const gap=/[.!?]$/.test(p)?260:/[,;:\u2014]$/.test(p)?130:40;u.onstart=()=>{SH.talking=1};u.onend=()=>{if(tok!==ssTok)return;if(n>=ch.length){SH.talking=0;SH.sp=0}else setTimeout(next,gap)};u.onerror=e=>{if(tok!==ssTok)return;const er=e&&e.error;if(er==='interrupted'||er==='canceled')return;SH.talking=0;SH.sp=0};speechSynthesis.speak(u)};next();return true}catch(e){return false}}
 let lastSp={t:'',at:0};
 function speak(text){if(save.mute||!SH.p)return;text=String(text).slice(0,400);const nw=Date.now();if(text===lastSp.t&&nw-lastSp.at<8000)return;lastSp={t:text,at:nw};SH.sp=1;musicDuck(Math.min(9000,text.length*75+900));
  const fb=()=>{if(!ssSpeak(text)&&!ssWarned){ssWarned=1;toast('No voice available on this device')}};
  try{if(CAP.tts){const ss=(spokenText(text).match(/[^.!?]+[.!?]*/g)||[text]).map(s=>s.trim()).filter(Boolean).map((s,i)=>({text:s,voice:SH.p.voice,rate:Math.max(.7,Math.min(1.5,SH.p.rate*(1+((i%3)-1)*.03))),language:'en'}));CAP.tts.speak(ss).then(()=>{SH.sp=0},()=>{SH.sp=0;fb()});return}}catch(e){}
  fb()}
-function stopSpeak(){SH.talking=0;SH.sp=0;try{CAP.tts&&CAP.tts.stop&&CAP.tts.stop()}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}try{CAP.dict&&CAP.dict.stop&&CAP.dict.stop()}catch(e){}}
+function stopSpeak(){ssTok++;SH.talking=0;SH.sp=0;try{CAP.tts&&CAP.tts.stop&&CAP.tts.stop()}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}try{CAP.dict&&CAP.dict.stop&&CAP.dict.stop()}catch(e){}}
 function selItem(){return SHOPS[SH.key].items[SH.tp]}
 function setSel(i){const n=SHOPS[SH.key].items.length;SH.tp=clamp(i,0,n-1);if(SH.sel!==SH.tp){SH.sel=SH.tp;sfx.click();SH.hint=0;if(SH.tab==='browse')shopSheet()}}
 function shopDown(p){SH.drag={x0:p.x,pos0:SH.pos,moved:0,x:p.x,y:p.y,t0:performance.now()}}
