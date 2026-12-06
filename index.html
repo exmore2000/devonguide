@@ -5451,7 +5451,7 @@ header.hero.v2 .btn-ghost{padding:14px 30px;font-size:1.02rem;background:rgba(25
 
 
 <script id="newsload">(function(){var d={};try{var x=new XMLHttpRequest();x.open('GET','news.html?v='+Math.floor(Date.now()/300000),false);x.send();var t=x.responseText||'';if(x.status===200){['LOCAL','EVENTS','WHATSON'].forEach(function(k){var a=t.indexOf('<!--'+k+'-->'),b=t.indexOf('<!--/'+k+'-->');if(a>-1&&b>a)d[k]=t.slice(a+k.length+7,b);});}}catch(e){}
-window.__dvNews=d;window.__dvApply=function(k){var d=window.__dvNews||{};if(!d[k])return;try{if(k==='LOCAL'){var w=document.querySelector('#local-news .wrap');if(w)w.innerHTML=d.LOCAL;}else if(k==='WHATSON'){var w2=document.querySelector('#whats-on .wrap');if(w2)w2.innerHTML=d.WHATSON;}else if(k==='EVENTS'){var a=document.querySelector('#events .areaph');if(a){while(a.nextSibling)a.parentNode.removeChild(a.nextSibling);a.insertAdjacentHTML('afterend',d.EVENTS);}}}catch(e){}};})();</script>
+window.__dvNews=d;window.__dvApply=function(k){var d=window.__dvNews||{};if(!d[k])return;try{if(k==='LOCAL'){var w=document.querySelector('#local-news .wrap');if(w)w.innerHTML=d.LOCAL;}else if(k==='WHATSON'){var w2=document.querySelector('#whats-on .wrap');if(w2)w2.innerHTML=d.WHATSON;}else if(k==='EVENTS'){var a=document.querySelector('#events .areaph');if(a){while(a.nextSibling)a.parentNode.removeChild(a.nextSibling);a.insertAdjacentHTML('afterend',d.EVENTS);}}}catch(e){}};document.addEventListener('DOMContentLoaded',function(){try{var m=(d.LOCAL||'').match(/updated (\d{1,2} [A-Za-z]+ \d{4})/),e=document.getElementById('lastupd');if(m&&e)e.textContent=m[1]}catch(e){}});})();</script>
 <section id="local-news"><div class="wrap">
 <h2>Local news</h2>
 <p class="sub">A short, hand-picked round-up of what is happening around Devon. Each item is a one-line summary in our own words with a link to the paper that reported it, so you can read the full story there. Every listing is free.</p>
@@ -5737,7 +5737,7 @@ html.pg-home .topban{display:block;animation:banin .6s cubic-bezier(.2,.8,.2,1) 
 <nav class="sf-col" aria-label="About"><h4>About</h4><a href="#advertise">Advertise</a><a href="#legal">Terms &amp; privacy</a><button type="button" class="tourlink" id="tour-again">Welcome tour</button></nav>
 <div class="sf-col"><h4>Get in touch</h4><a href="mailto:DVMAIL">Contact Just Devon</a><a href="mailto:DVMAIL?subject=Correction%20for%20Devon%3A%20Where%20to%20Go">Suggest a correction</a><a href="https://www.facebook.com/share/1gbPxa1x25/" target="_blank" rel="noopener">Follow us on Facebook</a></div>
 </div>
-<div class="sf-small">Please drink responsibly · 18+ · Last updated 1 November 2026. Opening times and prices change, so check before you travel.</div>
+<div class="sf-small">Please drink responsibly · 18+ · Last updated <span id="lastupd">1 November 2026</span>. Opening times and prices change, so check before you travel.</div>
 <div class="sf-small" style="margin-top:10px;padding-top:0;border-top:0">© 2026 Just Devon. Our listings, descriptions and layout are our own work. Please don’t copy or republish them without permission.</div>
 </div></footer>
 <script>
