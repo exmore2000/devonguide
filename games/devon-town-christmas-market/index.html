@@ -111,7 +111,7 @@ body.ig #toast{top:42%}
 <div id="chips"></div>
 <div id="toast"></div>
 <div id="errbar" style="position:fixed;left:0;right:0;top:0;z-index:99;background:#b3202a;color:#fff;font:700 13px system-ui;padding:8px 12px;display:none"></div>
-<div id="ver" style="position:fixed;left:8px;top:2px;z-index:3;font:600 10px system-ui;opacity:.45;pointer-events:none">v107</div>
+<div id="ver" style="position:fixed;left:8px;top:2px;z-index:3;font:600 10px system-ui;opacity:.45;pointer-events:none">v109</div>
 <div id="panel"><div class="card" id="card"></div></div>
 <script>
 /* canvas safety: negative radii throw IndexSizeError in browsers; clamp them to 0 so one bad frame never stops the game */
@@ -318,7 +318,7 @@ function levelName(){const n=ownedCount();return n>=9?'Market Legend':n>=5?'Chri
 /* ---------- glow sprites ---------- */
 const SPR={};
 function spr(col){if(SPR[col])return SPR[col];const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.14,rgba(col,1));gr.addColorStop(.4,rgba(col,.35));gr.addColorStop(1,rgba(col,0));g.fillStyle=gr;g.fillRect(0,0,64,64);return SPR[col]=c}
-function glow2d(x,y,r,col,a){if(QL>=3)return;ctx.globalCompositeOperation='lighter';ctx.globalAlpha=(a==null?1:a)*(1-.72*DAY);ctx.drawImage(spr(col),x-r,y-r,r*2,r*2);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}
+function glow2d(x,y,r,col,a){if(QL>=3)return;ctx.globalCompositeOperation='lighter';ctx.globalAlpha=(a==null?1:a)*(1-.72*DAY);if(r>0)try{ctx.drawImage(spr(col),x-r,y-r,r*2,r*2)}catch(e){}ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}
 
 /* ---------- world / camera ---------- */
 const EYE=1.6,NEAR=.25;
@@ -1111,7 +1111,7 @@ function drawChar(spec,pose,place,proj,cp){
  if(!glcInit())return drawChar2D(spec,pose,place,proj,cp);
  const yaw=place.yaw+(pose.turn||0),rp=proj(place.root[0],place.root[1],place.root[2]);if(!rp)return;
  const k=rp.k,ppm=Math.max(50,Math.min(300,k)),r=glcRender(spec,pose,yaw,ppm);
- const bx=spec.bx||1;ctx.drawImage(GLC.cv,0,GLC.cv.height-r.h,r.w,r.h,rp.x-1.2*k*bx,rp.y-2.7*k*bx,2.4*k*bx,3.0*k*bx)}
+ const bx=spec.bx||1;if(r.w>0&&r.h>0)ctx.drawImage(GLC.cv,0,GLC.cv.height-r.h,r.w,r.h,rp.x-1.2*k*bx,rp.y-2.7*k*bx,2.4*k*bx,3.0*k*bx)}
 /* cast.js: the market characters (big-head cute style) */
 const base={hs:2.9,ls:.62,ts:.9,lw:1.3,hnd:.95,eyeS:1.9,s:.8,build:1.15,bx:.82,hair:'#3a2a1a',metal:'#6a5f55',shoe:'#7a4a2a',cuff:'#e8742a',sole:'#4a3a30',stripe:0};
 const POSES={
@@ -1922,7 +1922,7 @@ function drawProdRaw(ctx,id,x,y,s,t){
 
 const SPRC={};
 function prodSprite(id){let c=SPRC[id];if(c)return c;{const q=prop3d(PROD[id]||[],id);if(q){q._3d=1;SPRC[id]=q;return q}}const N=290,cx=N/2,sc=96;c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');
- const a=document.createElement('canvas');a.width=a.height=N;const ag=a.getContext('2d');drawProdRaw(ag,id,cx,cx+10,sc,0);
+ const a=document.createElement('canvas');a.width=a.height=N;const ag=a.getContext('2d');try{drawProdRaw(ag,id,cx,cx+10,sc,0)}catch(e){try{ag.fillStyle='#d9a050';ag.fillRect(cx-sc*.7,cx-sc*.5,sc*1.4,sc*1.2)}catch(e2){}}
  ag.globalCompositeOperation='source-atop';let gr=ag.createLinearGradient(cx-sc,cx-sc,cx+sc,cx+sc);gr.addColorStop(0,'rgba(255,255,255,.34)');gr.addColorStop(.45,'rgba(255,255,255,0)');gr.addColorStop(1,'rgba(0,0,0,.36)');ag.fillStyle=gr;ag.fillRect(0,0,N,N);
  gr=ag.createRadialGradient(cx-sc*.35,cx-sc*.4,2,cx-sc*.35,cx-sc*.4,sc*.75);gr.addColorStop(0,'rgba(255,255,255,.3)');gr.addColorStop(1,'rgba(255,255,255,0)');ag.fillStyle=gr;ag.fillRect(0,0,N,N);ag.globalCompositeOperation='source-over';
  const sl=document.createElement('canvas');sl.width=sl.height=N;const sg=sl.getContext('2d');sg.drawImage(a,0,0);sg.globalCompositeOperation='source-in';sg.fillStyle='rgba(30,14,6,.85)';sg.fillRect(0,0,N,N);
@@ -2058,7 +2058,7 @@ function shopDraw(dt){
   SH.sx.push({i,x:p.x,y:y0,r:Math.max(40,p.k*.3)});ctx.globalAlpha=1-.45*Math.min(1,ad/1.8);
   if(near>.6)glow2d(p.x,y0,s*2.2,'#ffcf6b',.5*near);ctx.fillStyle='rgba(245,235,205,'+(.5+.4*near)+')';ctx.beginPath();ctx.ellipse(p.x,p.y,s*1.15,s*.24,0,0,7);ctx.fill();
   const pd=PROD[it.id];if(near>.3&&pd&&(pd[3]==='hot'||pd[0]==='pie'||pd[0]==='bun'||pd[0]==='pasty'||pd[0]==='crepe')){for(let k=0;k<3;k++){const ph=((t*.6+k/3+i*.2)%1);ctx.fillStyle='rgba(255,255,255,'+(.35*(1-ph)*near)+')';ctx.beginPath();ctx.arc(p.x+Math.sin(ph*6+k*2)*s*.25+(k-1)*s*.3,y0-s*1.1-ph*s*1.2,s*(.12+ph*.18),0,7);ctx.fill()}}
-  drawProd(it.id,p.x,y0+lift+bump,s,t);ctx.globalAlpha=1;
+  try{drawProd(it.id,p.x,y0+lift+bump,s,t)}catch(e){}ctx.globalAlpha=1;
   const q=pr(wx,.3,.3);if(q)tags.push({it,i,near,x:q.x,y:q.y,ad})}
  // basket tray on the front of the counter
  const bp=pr(.95,.95,.52),trW=bp?bp.k*.4:60;
@@ -2500,7 +2500,7 @@ function barkDraw(){
 }
 window.__bk=BK;
 const QG={s:0,n:0};
-function frame(now){DAY=(mode==='walk'||mode==='title')?ukDay():0;
+function frame0(now){DAY=(mode==='walk'||mode==='title')?ukDay():0;
  const raw=now-last;if(raw<400&&TIME>5){QG.s+=raw;if(++QG.n>=60){const av=QG.s/QG.n;QG.s=0;QG.n=0;if(av>50&&QL<3){QL++;resize()}}}
  const dt=Math.min(.05,raw/1000);last=now;TIME+=dt;
  if(mode==='title'){P.yaw=Math.sin(TIME*.3)*.5;P.x=Math.sin(TIME*.2)*1.2;P.z=4+((TIME*.8)%20)}
@@ -2524,8 +2524,10 @@ function frame(now){DAY=(mode==='walk'||mode==='title')?ukDay():0;
  while(ripples.length&&ripples[0].t>.45)ripples.shift();
  if(mode==='walk'&&mv){const kx=clamp(mv.dx,-1,1)*40,ky=clamp(mv.dy,-1,1)*40;ctx.strokeStyle='rgba(255,226,138,.7)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(mv.ox,mv.oy,55,0,7);ctx.stroke();ctx.fillStyle='rgba(255,226,138,.55)';ctx.beginPath();ctx.arc(mv.ox+kx,mv.oy+ky,24,0,7);ctx.fill()}
  shownCoins+=(save.coins-shownCoins)*Math.min(1,dt*8);elCoins.textContent=Math.round(shownCoins);
- requestAnimationFrame(frame);
 }
+let frErr=0,frOk=0;
+function frame(now){requestAnimationFrame(frame);try{frame0(now);if(++frOk>120){frOk=0;frErr=0}}catch(e){frErr++;try{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}catch(e2){}
+ if(frErr>30){const b=document.querySelector('#errbar');if(b){b.style.display='block';b.textContent='Problem: '+(e&&e.message||'unknown')}}}}
 addEventListener('error',e=>{const b=document.querySelector('#errbar');b.style.display='block';b.textContent='Problem: '+(e.message||'unknown')+' (line '+(e.lineno||'?')+')'});
 addEventListener('unhandledrejection',e=>{const b=document.querySelector('#errbar');b.style.display='block';b.textContent='Problem: '+(e.reason&&e.reason.message||e.reason)});
 hud();openTitle();
