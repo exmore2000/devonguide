@@ -146,3 +146,7 @@ These sit above every other rule on this page.
 3. **Show live and current content.** Everything that can be booked or visited today is shown. Check what is open, keep entries up to date, and fix entries that are out of date.
 4. **Show content accurately.** Say only what a source shows. Where details are not known, say "not stated" or link to a map. Never guess, and never present something unchecked as checked.
 5. **Never look for reasons not to inform users.** If in doubt, include it, say what is and is not known, and flag it for a later proper check.
+
+## We never phone anyone
+
+Checks are done from websites, booking sites, tourist board listings and search results only. We do not suggest, plan or ask for phone calls to businesses. If a place cannot be checked from readable sources it stays listed as it is, with "not stated" where details are unknown.
