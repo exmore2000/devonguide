@@ -129,3 +129,10 @@ A site that blocks automated access or redirect-loops is marked "details uncheck
 Many small places have no website of their own and take bookings through Booking.com, Pitchup, Holiday Cottages, Campsites.co.uk, Airbnb or similar. A place that is bookable there, or has recent dated reviews, is real and stays on the lists.
 
 Having no website of its own is never a reason to remove or hold back a place. Only closure, sale, conversion, administration or having no accommodation offering at all is. Notes and summaries must not present "no own site" as a doubt about the place. Where the booking site is how guests book, say so in the entry ("Bookable through Pitchup").
+
+## Settled rules: no going round in circles
+
+- A place stays if it can be booked or is listed on a booking site, a tourist board site or search results. That counts as open. We do not question it further.
+- A place is removed only on positive evidence it has closed, been sold, converted or gone into administration, with the evidence quoted.
+- A research agent running out of time, stopping early or finding little is never a reason to remove or doubt a place. An unfinished check means "leave as it is".
+- Extra detail (own website, description) is a bonus for later. It is never a condition of staying listed.
