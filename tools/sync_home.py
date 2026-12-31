@@ -20,9 +20,11 @@ HOME = ROOT / 'index.html'
 SYNCS = [
     ('stay',       'where-to-stay', '<details class="acc" id="stay-trip"'),
     ('attractions','attractions',   '<div class="cat" id="att-zoos"'),
-    ('eat-drink',  'eat-drink',     '<h3 class="cat" id="pubs-directory"'),
+    ('eat-drink',  'eat-drink',     '<span id="pubs-directory"></span>'),
     ('family',     'family',        '<div class="vpane" id="v-cpl"'),
 ]
+
+LEGACY = {'stay': ['<div class="cat"'], 'eat-drink': ['<h3 class="cat" id="pubs-directory"']}
 
 # guide-page link -> home-page link (and the reverse is used by to_guide())
 LINKS = {
@@ -55,8 +57,13 @@ def main(check):
         ha, he = section(home, sid)
         hsec = home[ha:he]
         hi = hsec.find(marker)
-        if hi < 0:  # home copy still has the old layout: start at its first list heading
-            hi = hsec.index('<div class="cat"')
+        if hi < 0:  # home copy still has an older layout: start at its first list heading
+            for old in LEGACY.get(sid, []):
+                hi = hsec.find(old)
+                if hi >= 0:
+                    break
+            if hi < 0:
+                raise SystemExit(f'{sid}: cannot find where to start in the home page')
         new = hsec[:hi] + to_home(gsec[gi:])
         if new != hsec:
             bad += 1
