@@ -136,3 +136,13 @@ Having no website of its own is never a reason to remove or hold back a place. O
 - A place is removed only on positive evidence it has closed, been sold, converted or gone into administration, with the evidence quoted.
 - A research agent running out of time, stopping early or finding little is never a reason to remove or doubt a place. An unfinished check means "leave as it is".
 - Extra detail (own website, description) is a bonus for later. It is never a condition of staying listed.
+
+## Must-do rules: we are the place to find everything in Devon
+
+These sit above every other rule on this page.
+
+1. **Cover every angle.** The site exists to say where to go for everything in Devon: every place to stay, every place to eat and drink (takeaways included), every attraction. Gaps in coverage are our failures, not the user's problem.
+2. **Keeping a place off the site needs a real reason.** The only real reasons are proof of closure, sale, administration or conversion, or proof that it offers nothing to visitors. A bad search, a thin result, a short research pass, a blocked website, a time-out or "I couldn't find much" are never reasons. If research was thin, the answer is to research again properly or list the place as it is, never to leave it out.
+3. **Show live and current content.** Everything that can be booked or visited today is shown. Check what is open, keep entries up to date, and fix entries that are out of date.
+4. **Show content accurately.** Say only what a source shows. Where details are not known, say "not stated" or link to a map. Never guess, and never present something unchecked as checked.
+5. **Never look for reasons not to inform users.** If in doubt, include it, say what is and is not known, and flag it for a later proper check.
