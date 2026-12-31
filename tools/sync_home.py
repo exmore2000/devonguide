@@ -19,12 +19,12 @@ HOME = ROOT / 'index.html'
 # (section id, guide folder, marker that starts the synced part)
 SYNCS = [
     ('stay',       'where-to-stay', '<details class="acc" id="stay-trip"'),
-    ('attractions','attractions',   '<div class="cat" id="att-zoos"'),
+    ('attractions','attractions',   '<div class="tfilt" id="att-filter"'),
     ('eat-drink',  'eat-drink',     '<span id="pubs-directory"></span>'),
     ('family',     'family',        '<div class="vpane" id="v-cpl"'),
 ]
 
-LEGACY = {'stay': ['<div class="cat"'], 'eat-drink': ['<h3 class="cat" id="pubs-directory"']}
+LEGACY = {'attractions': ['<div class="cat" id="att-zoos"'], 'stay': ['<div class="cat"'], 'eat-drink': ['<h3 class="cat" id="pubs-directory"']}
 
 # guide-page link -> home-page link (and the reverse is used by to_guide())
 LINKS = {
