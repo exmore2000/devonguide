@@ -1013,6 +1013,7 @@ header.hero.v2 .btn-ghost{padding:14px 30px;font-size:1.02rem;background:rgba(25
 <h1><span class="h1a">Devon<span class="h1c">:</span></span> <em class="h1b">Where to Go for Everything</em></h1>
 <p class="lead">Pubs, food, places to stay, things to do and events across Devon.</p>
 <form class="hsearch" id="hsearch" role="search" onsubmit="return false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="#1b3a63" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="hq" type="search" placeholder="Town, pub, dog-friendly…" aria-label="Search the guide" autocomplete="off"><button type="submit">Search</button></form>
+<p class="hqs" id="hqs" aria-live="polite"></p>
 <div class="hchips" aria-label="Quick searches"><button type="button" data-hq="dog-friendly">Dog-friendly</button><button type="button" data-hq="free">Free</button><button type="button" data-hq="family">Family</button><button type="button" data-hq="camping">Camping</button><button type="button" data-hq="pub">Pubs</button><button type="button" data-hq="beach">Beaches</button><button type="button" data-hq="Torquay">Torquay</button><button type="button" data-hq="Exeter">Exeter</button></div>
 <div class="hero-cta"><a class="btn" href="#regions">Start exploring</a><a class="btn-ghost" href="#this-week">This week in Devon</a></div>
 <style>.nycd{max-width:560px;margin:22px auto 0;padding:12px 14px;border-radius:16px;background:rgba(8,16,48,.62);border:1.5px solid #ffc83d;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-align:center;font-family:inherit}.nycd[hidden]{display:none}.nycd a{color:inherit;text-decoration:none;display:block}.nycd .t{font-weight:800;font-size:1rem;margin:0 0 8px;color:#ffd35c}.nycd .g{display:flex;justify-content:center;gap:8px}.nycd .g span{flex:1 1 0;max-width:92px;background:rgba(255,255,255,.12);border-radius:12px;padding:8px 2px}.nycd .g b{display:block;font-size:1.7rem;line-height:1.1;font-variant-numeric:tabular-nums}.nycd .g small{display:block;font-size:.78rem;opacity:.9}.nycd .s{margin:8px 0 0;font-size:.9rem}.nycd .s u{font-weight:800}@media(min-width:700px){.nycd .g b{font-size:2.1rem}}</style>
@@ -1052,12 +1053,14 @@ header.hero.v2 .btn-ghost{padding:14px 30px;font-size:1.02rem;background:rgba(25
 <style id="hsearchcss">
 #q{padding:13px 18px 13px 46px;border:2px solid var(--navy,#1b3a63);box-shadow:0 2px 8px rgba(15,35,60,.18);font-size:1.05rem;font-weight:600;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%231b3a63' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") no-repeat 16px center}
 #q::placeholder{color:var(--muted);font-weight:500}
+.pg-home .searchrow{display:none}
 .hsearch{display:flex;flex-wrap:nowrap;gap:6px;max-width:620px;margin:18px auto 0;background:#fff;border-radius:999px;padding:6px 6px 6px 18px;box-shadow:0 8px 24px rgba(0,0,0,.28);align-items:center}
 .hsearch svg{flex:0 0 auto}
 .hsearch input{flex:1 1 auto;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:1rem;font-weight:600;color:#14233a;padding:10px 2px}
 .hsearch input::placeholder{color:#5c6b7d;font-weight:500}
 .hsearch button{flex:0 0 auto;border:0;border-radius:999px;background:var(--navy,#1b3a63);color:#fff;font:800 1rem var(--text,inherit);padding:12px 16px;cursor:pointer;min-height:44px}
 .hsearch:focus-within{outline:3px solid var(--gorse,#ffc83d);outline-offset:2px}
+.hqs{margin:10px 0 0;text-align:center;color:#fff;font-weight:700;font-size:.9rem;min-height:1.2em}.hqs button{border:0;background:var(--gorse,#ffc83d);color:#14233a;font:800 .85rem var(--text,inherit);border-radius:999px;padding:5px 12px;cursor:pointer;margin-left:6px}
 .hchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px auto 0;max-width:620px}
 .hchips button{border:1.5px solid rgba(255,255,255,.7);background:rgba(8,16,48,.45);color:#fff;font:700 .88rem var(--text,inherit);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:36px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .hchips button:hover,.hchips button:focus-visible{background:#fff;color:var(--navy,#1b3a63)}
@@ -6824,7 +6827,7 @@ else msg=words.length?(total+(total===1?' match':' matches')):'';
 if(words.length&&!total)msg='No matches. Try fewer words, or just a town or a type of place.';
 out.textContent=msg;
 build(words,total,msg);
-if(words.length&&wasEmpty&&nav){panel.scrollIntoView({block:'start'});}
+if(words.length&&wasEmpty&&nav&&!window.dvHold){panel.scrollIntoView({block:'start'});}
 wasEmpty=!words.length;
 }
 q.addEventListener('input',run);q.addEventListener('search',run);
@@ -9328,11 +9331,14 @@ if(SETS[s0]&&SETS[s0][i0])pick(s0,i0);else pick(5,firstOpen(5));
 <script>(function(){var m=/[?&]find=([^&#]+)/.exec(location.search);if(!m)return;var im=/[?&]in=([^&#]+)/.exec(location.search);window.dvTown=v0();function v0(){try{return decodeURIComponent(m[1].replace(/\+/g,' ')).toLowerCase().trim()}catch(e){return ''}}window.dvIn=im?decodeURIComponent(im[1]).split(','):null;var v='';try{v=decodeURIComponent(m[1].replace(/\+/g,' '))}catch(e){return}function go(){var q=document.getElementById('q');if(!q)return;q.value=v;q.dispatchEvent(new Event('input',{bubbles:true}));var sr=function(){var p=document.getElementById('sresults');try{(p&&!p.hidden?p:q).scrollIntoView({block:'start'})}catch(e){}};sr();setTimeout(sr,400);setTimeout(sr,1200)}if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300)});})();</script>
 <script>(function(){function go(){requestAnimationFrame(function(){requestAnimationFrame(window.__dvlOff||function(){})})}if(document.readyState==="complete")go();else window.addEventListener("load",go);})();</script>
 <script>(function(){var q=document.getElementById('q'),hq=document.getElementById('hq');if(!q||!hq)return;
-function fire(v){q.value=v;q.dispatchEvent(new Event('input',{bubbles:true}))}
-hq.addEventListener('input',function(){fire(hq.value)});
-document.getElementById('hsearch').addEventListener('submit',function(){fire(hq.value);try{q.blur();hq.blur()}catch(e){}});
+var st=document.getElementById('hqs'),pn=function(){return document.getElementById('sresults')};
+function note(){var t=document.getElementById('qcount').textContent;st.innerHTML='';if(!hq.value.trim())return;var s=document.createElement('span');s.textContent=t+' ';st.appendChild(s);var p=pn();if(p&&!p.hidden){var b=document.createElement('button');b.type='button';b.textContent='See results';b.onclick=go;st.appendChild(b)}}
+function go(){var p=pn();if(p&&!p.hidden){try{hq.blur()}catch(e){}p.scrollIntoView({block:'start'})}}
+function fire(v,hold){window.dvHold=!!hold;q.value=v;q.dispatchEvent(new Event('input',{bubbles:true}));window.dvHold=false;note()}
+hq.addEventListener('input',function(){fire(hq.value,true)});
+document.getElementById('hsearch').addEventListener('submit',function(){fire(hq.value,true);go()});
 q.addEventListener('input',function(){if(hq.value!==q.value)hq.value=q.value});
-[].forEach.call(document.querySelectorAll('.hchips button'),function(b){b.addEventListener('click',function(){hq.value=b.getAttribute('data-hq');fire(hq.value)})});})();</script>
+[].forEach.call(document.querySelectorAll('.hchips button'),function(b){b.addEventListener('click',function(){hq.value=b.getAttribute('data-hq');fire(hq.value,true);go()})});})();</script>
 <script>(function(){
 function setup(id,label){var sec=document.getElementById(id);if(!sec||sec.classList.contains('csec'))return;var w=sec.querySelector(':scope>.wrap'),h=w&&w.querySelector(':scope>h2');if(!h)return;
  var n=sec.querySelectorAll('ul.list>li').length;var cats=[].slice.call(sec.querySelectorAll('.cat')).map(function(c){return c.childNodes[0]&&c.textContent.replace(/\d+\s*listed.*$/i,'').trim()}).filter(function(t){return t&&!/^Photos/.test(t)&&!/^Open all/.test(t)});
