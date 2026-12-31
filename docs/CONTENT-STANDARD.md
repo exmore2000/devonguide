@@ -1,0 +1,99 @@
+# Just Devon: how content is added and kept consistent
+
+This file is the house standard. It exists because content was once added to one
+place and not another, and because several rounds of corrections were needed.
+Follow it for every change.
+
+## 1. Where content lives (one source of truth)
+
+| Section | Edit this page (source of truth) | Copied to the home page by |
+|---|---|---|
+| Where to stay (incl. camping, glamping) | `where-to-stay/index.html` | `tools/sync_home.py` |
+| Attractions and things to do | `attractions/index.html` | `tools/sync_home.py` |
+| Eat & drink | `eat-drink/index.html` | `tools/sync_home.py` |
+| Ideas by visitor (families, couples, solo) | `family/index.html` | `tools/sync_home.py` |
+
+The home page (`index.html`, one big single-page app) holds its own embedded copy of
+each section. **Never edit the list part of those sections in `index.html`.** Edit the
+guide page, run the sync, run the check, commit both files.
+
+Sections that are not synced yet (museums, markets, beaches, concerts-theatre,
+coast-path, holiday-parks, area pages) are identical copies today: when you edit
+one, edit the guide page *and* the matching `<section id="...">` in `index.html`
+and run the check. Add them to `SYNCS` in `tools/sync_home.py` when convenient.
+
+Other things that must change together:
+- New entries also need the matching **search** to work: search reads the page, so
+  nothing extra is needed as long as the entry is a normal `<li><b>..</b><span>..</span></li>`.
+- Counts in text such as "over 200 campsites" or "over 200 attractions" on buttons.
+- `sitemap.xml` for any new page. Add new pages to the check list in `tools/check_site.py`.
+- The one-off and daily scheduled tasks edit specific files (see the scheduled tasks
+  list); if you move content, update those task prompts.
+
+## 2. Every change: the routine
+
+1. Research first (section 4). Do not show a quick draft.
+2. Edit the guide page only.
+3. `python3 tools/sync_home.py` then `python3 tools/check_site.py` (must say 0 errors).
+4. Look at it at 390 px and on a wide screen. Click the jump links, the By kind of trip
+   links and a search. Check the page height and the entry counts, not just that it loads.
+5. Branch, commit, push. Never commit to `main`. Never rewrite history.
+6. Summarise and ask the owner: "Do you want me to open a pull request and merge ...?"
+   Only open and merge after a Yes.
+
+## 3. Entry style (all guides)
+
+- Name, town, one or two plain sentences. **No prices. No dated offers.** Say
+  "not stated" rather than guess.
+- Postcode in brackets when known.
+- Link the name to the place's **own website**. The official link replaces the map link.
+- No own site found after trying properly: keep the place if it appears on booking or
+  listing sites, use the map link and add: "No website of its own that I could find,
+  so the link goes to a map."
+- Keep unless closed. Remove only if closed, for sale, in administration, converted
+  or genuinely no offering. If you can make a booking, it is open. Phone-only
+  booking is fine ("Book by phone or enquiry.").
+- Do not get round sites that block automated access. Mark "details unchecked".
+- Never dismiss a place from one failed search. Retry with different phrasings and
+  extended search, and check obvious domains by fetching the page. (Several "no own
+  site" verdicts were wrong and were found easily by the owner.)
+
+## 4. Research standard (before writing)
+
+1. List every category and every area the content should cover. One source is never enough.
+2. Use the place's own site first, then official and UK sources, then reputable press.
+3. Check currency: dates, opening, seasons, closures. If it cannot be checked, leave it out.
+4. Critique pass: what would the owner say is thin, missing or rushed? Fix first.
+5. **Coverage by area.** After adding content, count entries per town (see
+   `tools/coverage.py`). Thin towns are a defect, not an acceptable gap.
+
+## 5. Headings and layout rules
+
+- Headings are short: aim for 2 to 5 words, never over about 48 characters.
+  "Exeter & East Devon", not "Stay in: Exeter, Exmouth and East Devon".
+- Use the same area names everywhere: Torbay, South Devon, Exeter & East Devon,
+  Dartmoor, North Devon & Exmoor, Plymouth & West Devon.
+- Escape ampersands (`&amp;`) in headings.
+- Order inside a page: by kind of trip or type first, then by area, then the
+  area's towns together. Do not alternate types and areas.
+- Each page has **one** "Jump to" line. If you add a hand-written one, give it the
+  class `jumpman` so the automatic dropdown steps aside.
+- Jump targets are ids on the heading `<div class="cat" id="...">`, not on a
+  separate empty span, so the group opens when you land on it.
+- Links must be real links in the HTML (plain `<a href>`), not built by script from
+  heading names. A script that looks up headings by text breaks silently when a
+  heading is renamed.
+- Words like "every listing is free" read as free entry. Avoid.
+- Dated headings (events, "Coming up") belong to the daily refresh; leave them.
+
+## 6. Home page: one search
+
+The home page has one search box (the big one under the title, `#hq`), which drives
+the page search (`#q`, hidden on the home page, shown in the top bar on other pages).
+Do not add a second visible search.
+
+## 7. When you rename a heading
+
+Search the whole repo for the old text (`grep -rn "Old heading" .`). Check the
+jump lines, the By kind of trip links, any script that matches heading text, and the
+other copy of the page (guide and home).
