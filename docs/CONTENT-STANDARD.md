@@ -123,3 +123,9 @@ A place may only be given a map link and the "No website of its own that I could
 6. Check it is still open: a recent post, review or availability date, or a closure notice.
 
 A site that blocks automated access or redirect-loops is marked "details unchecked", with the address given; it is not worked around. Anyone who supplies an address (for example the site owner) is taken at their word and the page is read.
+
+## Booking sites count as proof a place is real
+
+Many small places have no website of their own and take bookings through Booking.com, Pitchup, Holiday Cottages, Campsites.co.uk, Airbnb or similar. A place that is bookable there, or has recent dated reviews, is real and stays on the lists.
+
+Having no website of its own is never a reason to remove or hold back a place. Only closure, sale, conversion, administration or having no accommodation offering at all is. Notes and summaries must not present "no own site" as a doubt about the place. Where the booking site is how guests book, say so in the entry ("Bookable through Pitchup").
