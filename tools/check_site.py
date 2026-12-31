@@ -27,7 +27,7 @@ if r.returncode:
     err('home page is out of sync with a guide page. Run: python3 tools/sync_home.py\n  ' + r.stdout.strip().replace('\n', '\n  '))
 
 # 3. headings: short, and "&" escaped
-H = re.compile(r'<(?:div class="cat"[^>]*|h3 class="cat"[^>]*|h3 class="vh"|h2)>([^<]*)</(?:div|h3|h2)>')
+H = re.compile(r'<(?:div class="cat"[^>]*|h3 class="cat"[^>]*|h3 class="vh"|h4 class="subh"|h5 class="subh"|h2)>([^<]*)</(?:div|h3|h2|h4|h5)>')
 for p in PAGES:
     for m in H.finditer((ROOT / p).read_text()):
         t = m.group(1)
