@@ -33,6 +33,7 @@ for p in PAGES:
         t = m.group(1)
         if DATED.search(t): continue
         if re.search(r'&(?!amp;|#|[a-z]+;)', t): err(f'{p}: raw & in heading "{t}" (use &amp;)')
+        if re.search(r'\b(picks?|best|top \d+|favou?rites?|recommended)\b', t, re.I): warn(f'{p}: hand-picked wording in heading "{t}" (house rule: show all or nothing)')
         if len(t) > 48: warn(f'{p}: long heading ({len(t)}): {t}')
 
 # 4. ids unique on home; every #link on home has a target

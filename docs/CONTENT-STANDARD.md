@@ -86,6 +86,19 @@ Other things that must change together:
 - Words like "every listing is free" read as free entry. Avoid.
 - Dated headings (events, "Coming up") belong to the daily refresh; leave them.
 
+## 5b. All or nothing: no hand-picked lists
+
+The site does not choose for visitors. Do **not** create groups that are a hand-picked
+subset ("picks", "best", "top", "favourites", a short list of hotels). Every place sits in
+its town or area list, A to Z, and every filter is complete:
+
+- "Find by type" and visitor ideas (couples, solo) are **search links**
+  (`/?s=hostel&in=stay`), which search every listing, so they cannot be partial.
+  The search reads the words in the entries, so say plainly in an entry what the place
+  is (hostel, adults only, boutique, glamping, self-catering).
+- Do not list letting agencies or chains as a sample. Either list all of a kind or none.
+- If a new place belongs in a type, it needs no extra step: it is found by search.
+
 ## 6. Home page: one search
 
 The home page has one search box (the big one under the title, `#hq`), which drives
