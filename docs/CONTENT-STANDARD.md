@@ -110,3 +110,22 @@ Do not add a second visible search.
 Search the whole repo for the old text (`grep -rn "Old heading" .`). Check the
 jump lines, the By kind of trip links, any script that matches heading text, and the
 other copy of the page (guide and home).
+
+## Before a place is recorded as "no website of its own"
+
+A place may only be given a map link and the "No website of its own that I could find" note after every step below has been tried and written down in the research notes. Stopping at a booking site or directory listing is not enough.
+
+1. Search the name plus town, then the name plus village or postcode, then the name plus "website" and "book".
+2. Guess the obvious domains (name.co.uk, name.com, thename-town.co.uk, name+town.co.uk) and open each one. Confirm any hit is the right business in the right place.
+3. Open the business's Facebook page, Tripadvisor page, Booking.com page and Google Business listing, and look for a "Website" link or a domain in the About text.
+4. For pubs, check the operator or brewery page (Punch, St Austell, Heavitree, Palmers and so on) and the CAMRA listing's website field.
+5. For farms and campsites, check Pitchup, Campsites.co.uk and Hipcamp for an own-site link.
+6. Check it is still open: a recent post, review or availability date, or a closure notice.
+
+A site that blocks automated access or redirect-loops is marked "details unchecked", with the address given; it is not worked around. Anyone who supplies an address (for example the site owner) is taken at their word and the page is read.
+
+## Booking sites count as proof a place is real
+
+Many small places have no website of their own and take bookings through Booking.com, Pitchup, Holiday Cottages, Campsites.co.uk, Airbnb or similar. A place that is bookable there, or has recent dated reviews, is real and stays on the lists.
+
+Having no website of its own is never a reason to remove or hold back a place. Only closure, sale, conversion, administration or having no accommodation offering at all is. Notes and summaries must not present "no own site" as a doubt about the place. Where the booking site is how guests book, say so in the entry ("Bookable through Pitchup").
