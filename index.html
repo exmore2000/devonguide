@@ -71,7 +71,7 @@ h1 em{font-style:italic;color:var(--hero-accent)}
 .searchrow{display:flex;align-items:center;gap:10px}
 #q{flex:1 1 auto;min-width:0;padding:10px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:1rem}
 #q:focus{outline:3px solid var(--gorse);outline-offset:1px;border-color:var(--gorse)}
-#qcount{font-size:.82rem;font-weight:700;color:var(--muted);white-space:nowrap}
+#qcount{font-size:.82rem;font-weight:700;color:var(--muted);white-space:nowrap;flex:0 1 auto;min-width:0;max-width:42%;overflow:hidden;text-overflow:ellipsis}.searchrow #q{flex:1 0 58%;min-width:58%}
 /* sections */
 section{--tone:var(--red);--tone-t:var(--red-t);padding-block:52px;scroll-margin-top:130px;background:color-mix(in srgb,var(--tone) var(--tint),var(--bg))}
 #regions{background:var(--bg)}
@@ -10044,7 +10044,7 @@ function run(){
 var raw=norm(q.value.trim()),words=raw.split(/[^a-z0-9']+/).filter(function(w){return w&&!STOP[w];});
 if(!words.length&&raw)words=[raw];
 var total=apply(words,false),msg='';
-if(words.length&&!total&&words.length>1){total=apply(words,true);msg=total?(total+(total===1?' match':' matches')+' for any of your words'):'';}
+if(words.length>1&&!total){total=apply([words.join('')],false);}if(words.length&&!total&&words.length>1){total=apply(words,true);msg=total?(total+(total===1?' match':' matches')+' for any of your words'):'';}
 else msg=words.length?(total+(total===1?' match':' matches')):'';
 if(words.length&&!total)msg='No matches. Try fewer words, or just a town or a type of place.';
 out.textContent=msg;
